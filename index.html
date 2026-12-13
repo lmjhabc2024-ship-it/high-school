@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>夢想領航員｜台灣國中生未來升學方向探索與學制分析</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: 思源黑體 Noto Sans TC 與 Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- 載入 Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              teal: '#0d9488',
+              tealLight: '#ccfbf1',
+              tealDark: '#115e59',
+              orange: '#f97316',
+              orangeLight: '#ffedd5',
+              warmBg: '#fdfbf7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 自訂基礎樣式與流暢微互動 */
+    body {
+      background-color: #fdfbf7;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .tag-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+    }
+
+    .tag-btn:active {
+      transform: scale(0.97);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 列印專用樣式：隱藏操作元件，優化 A4 輔導紀錄表排版 */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        margin-bottom: 0.85rem !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-200 selection:text-teal-900">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-teal-100 sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center shadow-md shadow-teal-500/20 shrink-0">
+          <i data-lucide="compass" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-bold text-slate-800 tracking-tight leading-tight">
+            夢想領航員 <span class="hidden sm:inline text-teal-600 font-medium text-sm ml-1">國中升學探索系統</span>
+          </h1>
+          <p class="text-xs text-slate-500">結合就學區生態・適性探索高中職與五專</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-fill-sample" type="button" onclick="fillSampleData()"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1.5 shadow-2xs">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>一鍵填入範例</span>
+        </button>
+        <button id="btn-reset-top" type="button" onclick="resetAll()"
+          class="hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex items-center gap-1.5">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>重新測驗</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 訊息提示框 (取代 alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- 主內容區塊 -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-9 print-container">
+
+    <!-- ==================== 填寫引導精靈 (Wizard) ==================== -->
+    <div id="wizard-section" class="fade-in">
+      <!-- 歡迎橫幅 -->
+      <div class="bg-gradient-to-r from-teal-600 via-teal-500 to-emerald-500 rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-teal-600/15 mb-7 relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold tracking-wider mb-3">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i> 台灣十二年國教適性揚才輔導工具
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 leading-snug">
+            會考之後，哪一條路最適合發光的你？
+          </h2>
+          <p class="text-teal-50 text-sm sm:text-base leading-relaxed">
+            升學沒有單一標準答案！透過「所在就學區、興趣能力、優勢科目、個性特質、未來夢想」五步驟探索，系統將結合<strong>當地實際招生學制生態</strong>，為你分析最適合的學制與代表性學校科系。
+          </p>
+        </div>
+        <div class="hidden md:flex absolute right-8 bottom-3 w-36 h-36 rounded-full bg-white/10 items-center justify-center">
+          <i data-lucide="send" class="w-16 h-16 text-white/40 -rotate-12"></i>
+        </div>
+      </div>
+
+      <!-- 步驟進度指示器 -->
+      <div class="mb-7">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs sm:text-sm font-bold text-teal-700" id="step-indicator-text">步驟 1 / 5：選擇所在就學區</span>
+          <span class="text-xs font-medium text-slate-500" id="step-percent-text">完成度 20%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-orange-400 rounded-full transition-all duration-300" style="width: 20%"></div>
+        </div>
+
+        <!-- 五步驟快速切換分頁 -->
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-3 mt-3">
+          <button type="button" onclick="goToStep(1)" id="tab-step-1" class="step-tab py-2 px-1 rounded-xl text-xs font-bold text-center border transition bg-teal-600 text-white border-teal-600 shadow-2xs">
+            1. 所在就學區
+          </button>
+          <button type="button" onclick="goToStep(2)" id="tab-step-2" class="step-tab py-2 px-1 rounded-xl text-xs font-bold text-center border transition bg-white text-slate-500 border-slate-200 hover:border-teal-300">
+            2. 興趣與能力
+          </button>
+          <button type="button" onclick="goToStep(3)" id="tab-step-3" class="step-tab py-2 px-1 rounded-xl text-xs font-bold text-center border transition bg-white text-slate-500 border-slate-200 hover:border-teal-300">
+            3. 科目與學習
+          </button>
+          <button type="button" onclick="goToStep(4)" id="tab-step-4" class="step-tab py-2 px-1 rounded-xl text-xs font-bold text-center border transition bg-white text-slate-500 border-slate-200 hover:border-teal-300">
+            4. 個性價值觀
+          </button>
+          <button type="button" onclick="goToStep(5)" id="tab-step-5" class="step-tab py-2 px-1 rounded-xl text-xs font-bold text-center border transition bg-white text-slate-500 border-slate-200 hover:border-teal-300">
+            5. 未來夢想
+          </button>
+        </div>
+      </div>
+
+      <!-- 表單主卡片容器 -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8">
+
+        <!-- ==================== 步驟 1：選擇所在就學區 ==================== -->
+        <section id="step-1" class="step-panel fade-in">
+          <div class="flex items-start gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-800">你目前就讀哪一個「免試入學就學區」？</h3>
+              <p class="text-sm text-slate-500 mt-1">不同就學區的高中職群科分布與綜合型高中校數不同，選擇後系統將為你匹配在地真實學制與代表學校！</p>
+            </div>
+          </div>
+
+          <!-- 就學區卡片格狀選擇 -->
+          <div id="region-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6"></div>
+
+          <!-- 即時顯示該就學區的升學環境與學制特色提示框 -->
+          <div id="region-info-banner" class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-teal-50 to-emerald-50/70 border border-teal-200/80 transition-all">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="info" class="w-5 h-5"></i>
+              </div>
+              <div class="flex-grow">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h4 id="region-info-title" class="font-bold text-base text-teal-900">中投區（臺中市、南投縣）升學環境提示</h4>
+                  <span id="region-comp-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">純綜高部較少・建議普高或大型高中職雙軌校</span>
+                </div>
+                <p id="region-info-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-2"></p>
+                <div class="text-xs text-teal-800 bg-white/80 rounded-xl px-3 py-2 border border-teal-100">
+                  <span class="font-bold">在地代表性雙軌彈性校參考（同時設有普通科與職業類科）：</span>
+                  <span id="region-dual-schools"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 步驟 2：興趣偏好與個人能力 ==================== -->
+        <section id="step-2" class="step-panel hidden fade-in">
+          <div class="flex items-start gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-800">你的「興趣偏好」與「個人能力」有哪些？</h3>
+              <p class="text-sm text-slate-500 mt-1">請點選符合你的標籤（皆可複選），也可以在下方補充社團或比賽經驗！</p>
+            </div>
+          </div>
+
+          <!-- 興趣偏好 -->
+          <div class="mb-6">
+            <h4 class="text-sm font-bold text-slate-700 mb-2.5 flex items-center gap-1.5">
+              <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i>
+              <span>A. 平時做什麼事情會覺得「時間過很快」？（興趣偏好）</span>
+            </h4>
+            <div id="interests-tags" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- 個人能力 -->
+          <div class="mb-6">
+            <h4 class="text-sm font-bold text-slate-700 mb-2.5 flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-4 h-4 text-teal-600"></i>
+              <span>B. 同學或家人常稱讚你哪方面的能力？（個人優勢）</span>
+            </h4>
+            <div id="abilities-tags" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+            <label for="interests-abilities-custom" class="block text-sm font-bold text-slate-700 mb-1.5">
+              其他興趣、社團、技藝班或比賽經驗補充（選填）
+            </label>
+            <input type="text" id="interests-abilities-custom" placeholder="例如：參加過國中技藝課程餐旅職群、喜歡剪輯短影音、組裝電腦、英文朗讀比賽得獎..."
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500" />
+          </div>
+        </section>
+
+        <!-- ==================== 步驟 3：優勢科目與學習風格 ==================== -->
+        <section id="step-3" class="step-panel hidden fade-in">
+          <div class="flex items-start gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-800">盤點你的「優勢科目」與「學習風格」</h3>
+              <p class="text-sm text-slate-500 mt-1">只要是你「聽得懂、不排斥、覺得有趣」的科目都可以選（可複選）。</p>
+            </div>
+          </div>
+
+          <div id="subjects-tags" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-6"></div>
+
+          <!-- 學習風格光譜單選 -->
+          <div class="bg-orange-50/60 rounded-2xl p-4 sm:p-5 border border-orange-200/70">
+            <p class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-orange-500"></i>
+              <span>你比較喜歡哪一種學習方式？</span>
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="learningStyle" value="theory" class="peer sr-only" checked />
+                <div class="p-3.5 rounded-xl bg-white border-2 border-slate-200 peer-checked:border-teal-600 peer-checked:bg-teal-50/50 transition h-full">
+                  <div class="font-bold text-sm text-slate-800 mb-1">📖 理解原理與知識探索</div>
+                  <p class="text-xs text-slate-500 leading-relaxed">喜歡搞懂背後的理論、推理與知識架構，不排斥深入讀書與考試。</p>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="learningStyle" value="hands_on" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl bg-white border-2 border-slate-200 peer-checked:border-orange-500 peer-checked:bg-orange-50/50 transition h-full">
+                  <div class="font-bold text-sm text-slate-800 mb-1">🛠️ 動手做與實務操作</div>
+                  <p class="text-xs text-slate-500 leading-relaxed">坐不住純聽講，喜歡直接操作機器、寫程式、做作品或實習體驗。</p>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="learningStyle" value="balanced" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl bg-white border-2 border-slate-200 peer-checked:border-indigo-500 peer-checked:bg-indigo-50/50 transition h-full">
+                  <div class="font-bold text-sm text-slate-800 mb-1">⚖️ 兩者並重、還在探索</div>
+                  <p class="text-xs text-slate-500 leading-relaxed">理論與實作都可以接受，希望保留多元探索與調整方向的彈性。</p>
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 步驟 4：個性特質與價值觀 ==================== -->
+        <section id="step-4" class="step-panel hidden fade-in">
+          <div class="flex items-start gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="smile" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-800">哪幾個詞最能形容你的「個性特質與價值觀」？</h3>
+              <p class="text-sm text-slate-500 mt-1">請選出最貼近真實自己的選項（可複選 2～5 項）。即使對未來還在摸索，也請放心勾選！</p>
+            </div>
+          </div>
+
+          <div id="personality-tags" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-4"></div>
+
+          <div class="p-3.5 rounded-2xl bg-teal-50/70 border border-teal-100 text-xs text-teal-800 flex items-start gap-2">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+            <span>小提醒：國中階段「對未來還在摸索、希望保留彈性」是非常正常的！系統會根據你的學科與實作傾向，為你評估最適合的延後分流路徑（如普通高中高二選班群，或設有普高與職科的雙軌學校）。</span>
+          </div>
+        </section>
+
+        <!-- ==================== 步驟 5：未來夢想與生活型態期望 ==================== -->
+        <section id="step-5" class="step-panel hidden fade-in">
+          <div class="flex items-start gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="rocket" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-800">對於「未來夢想與生活型態」，你有什麼期待？</h3>
+              <p class="text-sm text-slate-500 mt-1">可以點選下方的期望標籤，並在下方寫下你心裡最真實的想法或升學疑問！</p>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">快速點選期望方向（可複選）：</p>
+            <div id="dreams-tags" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 mb-4">
+            <label for="dreams-custom" class="block text-sm font-bold text-slate-700 mb-1.5">
+              寫下你的夢想、理想生活型態或升學疑問（自由填寫）
+            </label>
+            <textarea id="dreams-custom" rows="3"
+              placeholder="例如：我希望未來薪資穩定、能早點學到一技之長，想當工程師或設計師；但我現在還不太確定要讀普通高中還是高職，想看看有哪些學校可以選？"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="student-name" class="block text-xs font-bold text-slate-600 mb-1">你的班級與暱稱/名字（顯示於輔導報告抬頭，選填）</label>
+              <input type="text" id="student-name" placeholder="例如：九年三班 陳小宇"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div class="flex items-end">
+              <div class="w-full p-2.5 rounded-xl bg-teal-50 border border-teal-100 text-xs text-teal-800 flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-teal-600 shrink-0"></i>
+                <span>資料僅用於即時生成升學輔導報告，不會儲存於伺服器。</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 底部導覽按鈕 -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" id="btn-prev" onclick="prevStep()"
+            class="px-5 py-3 rounded-2xl font-bold text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition disabled:opacity-40 disabled:pointer-events-none flex items-center gap-2">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>上一步</span>
+          </button>
+
+          <button type="button" id="btn-next" onclick="nextStep()"
+            class="px-6 py-3 rounded-2xl font-bold text-sm bg-teal-600 text-white hover:bg-teal-700 shadow-md shadow-teal-600/20 transition flex items-center gap-2">
+            <span>下一步</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+
+          <button type="button" id="btn-analyze" onclick="startAnalysis()"
+            class="hidden px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-orange-500 to-amber-500 text-white hover:from-orange-600 hover:to-amber-600 shadow-lg shadow-orange-500/25 transition flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span>開始生成升學分析報告</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 載入中畫面 ==================== -->
+    <div id="loading-section" class="hidden py-16 text-center fade-in">
+      <div class="max-w-md mx-auto bg-white rounded-3xl p-8 shadow-sm border border-slate-200">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
+          <i data-lucide="compass" class="w-9 h-9 animate-spin"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">正在為你繪製專屬升學藍圖...</h3>
+        <p id="loading-status-text" class="text-sm text-slate-500 mb-5">正在比對就學區學制生態與台灣 15 大職群資料庫...</p>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-teal-500 via-emerald-400 to-orange-400 w-3/4 animate-pulse rounded-full"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 分析報告結果頁面 ==================== -->
+    <div id="result-section" class="hidden fade-in">
+
+      <!-- 列印專用頁首 -->
+      <div class="hidden print-only mb-5 pb-3 border-b-2 border-teal-600">
+        <div class="flex justify-between items-end">
+          <div>
+            <h1 class="text-2xl font-black text-slate-900">台灣國中生適性升學探索輔導紀錄表</h1>
+            <p class="text-xs text-slate-600 mt-1">夢想領航員｜結合就學區招生生態之多元進路分析報告</p>
+          </div>
+          <div class="text-right text-xs text-slate-600">
+            <p>學生：<span id="print-student-name" class="font-bold">同學</span>（<span id="print-region-name">中投區</span>）</p>
+            <p>評估日期：<span id="print-date"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 報告頂部操作與摘要橫幅 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 mb-6 print-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                <span id="analysis-mode-badge">適性升學深度分析完成</span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-bold">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                <span id="report-region-badge">中投區</span>
+              </span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+              <span id="report-student-title" class="text-teal-600">同學</span> 的專屬升學探索報告
+            </h2>
+            <p class="text-sm text-slate-500 mt-1">依據你的五維度特質與所在就學區實際學制分布，量身規劃的升學路徑與代表學校參考</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="copyReportToClipboard()"
+              class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>一鍵複製分析結果</span>
+            </button>
+            <button type="button" onclick="window.print()"
+              class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-teal-600 text-white hover:bg-teal-700 shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>列印 / 另存 PDF 輔導表</span>
+            </button>
+            <button type="button" onclick="resetAll()"
+              class="px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+              <i data-lucide="pen-line" class="w-4 h-4"></i>
+              <span>修改重測</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 學生輸入摘要列 -->
+        <div class="pt-5 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="bg-slate-50 p-3.5 rounded-2xl">
+            <span class="font-bold text-slate-700 block mb-1">興趣偏好與個人能力：</span>
+            <p id="summary-interests-abilities" class="text-slate-600 leading-relaxed"></p>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-2xl">
+            <span class="font-bold text-slate-700 block mb-1">優勢科目、個性與夢想：</span>
+            <p id="summary-subjects-personality" class="text-slate-600 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 探索型學生專屬：「雙軌彈性校」輔導策略橫幅 (動態顯示) -->
+      <div id="dual-track-strategy-box" class="hidden bg-gradient-to-r from-indigo-50 via-teal-50 to-emerald-50 rounded-3xl p-5 sm:p-6 border-2 border-indigo-200/80 mb-6 print-card">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="git-fork" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h3 class="text-base sm:text-lg font-extrabold text-indigo-950">給探索型同學的務實建議：「雙軌彈性校」選填策略</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">校內轉科彈性高</span>
+            </div>
+            <p id="dual-track-strategy-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-2.5"></p>
+            <div class="bg-white/90 rounded-xl p-3 border border-indigo-100 text-xs sm:text-sm text-indigo-900">
+              <span class="font-bold">📍 <span id="dual-track-region-label">本區</span>代表性雙軌彈性學校參考：</span>
+              <span id="dual-track-schools-list" class="font-medium"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第一區塊：四大升學學制契合度儀表板 + 個人亮點解析 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+        <!-- 左側：學制契合度長條圖 -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/90 print-card">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-teal-600"></i>
+              <span>四大升學學制契合度分析（含區域校正）</span>
+            </h3>
+            <span class="text-xs text-slate-400">依五維度與就學區校數加權</span>
+          </div>
+
+          <div id="pathway-bars-container" class="space-y-4"></div>
+
+          <!-- 第一與第二推薦學制說明卡片 -->
+          <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-200">
+              <div class="flex items-center gap-2 text-teal-800 font-bold text-xs mb-1">
+                <span class="px-2 py-0.5 rounded-md bg-teal-600 text-white">首選推薦學制</span>
+              </div>
+              <div id="top-pathway-1-name" class="text-base sm:text-lg font-extrabold text-slate-800 mb-1"></div>
+              <p id="top-pathway-1-reason" class="text-xs text-slate-600 leading-relaxed"></p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-200">
+              <div class="flex items-center gap-2 text-orange-800 font-bold text-xs mb-1">
+                <span class="px-2 py-0.5 rounded-md bg-orange-500 text-white">第二推薦 / 彈性備案</span>
+              </div>
+              <div id="top-pathway-2-name" class="text-base sm:text-lg font-extrabold text-slate-800 mb-1"></div>
+              <p id="top-pathway-2-reason" class="text-xs text-slate-600 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：個人特質亮點解析與給學生的鼓勵 -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/90 flex-grow print-card">
+            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-3">
+              <i data-lucide="star" class="w-5 h-5 text-amber-500"></i>
+              <span>你的個人優勢亮點組合</span>
+            </h3>
+            <p id="report-strengths-analysis" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <div class="bg-gradient-to-br from-amber-500 to-orange-500 rounded-3xl p-6 text-white shadow-md shadow-orange-500/15 print-card">
+            <div class="flex items-center gap-2 font-bold text-sm mb-2 text-amber-100">
+              <i data-lucide="quote" class="w-4 h-4"></i>
+              <span>給未來領航員的鼓勵小語</span>
+            </div>
+            <p id="report-encouragement" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二區塊：推薦的具體科系與在地代表性學校清單 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 mb-6 print-card">
+        <div class="mb-5">
+          <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+            <i data-lucide="school" class="w-5 h-5 text-orange-500"></i>
+            <span>最適合你的 4 大科系方向與「<span id="majors-region-name" class="text-teal-600">中投區</span>」代表學校參考</span>
+          </h3>
+          <p class="text-sm text-slate-500 mt-1">結合你的特質與所在就學區實際設科學校（公立與私立代表校），幫助你具體鎖定參訪與志願探索目標！</p>
+        </div>
+
+        <div id="recommended-majors-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 第三區塊：國中階段具體行動建議與多元入學管道提醒 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/90 print-card">
+          <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
+            <i data-lucide="check-square" class="w-5 h-5 text-teal-600"></i>
+            <span>現在就可以開始的「國中階段行動清單」</span>
+          </h3>
+          <ul id="action-steps-list" class="space-y-3"></ul>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-800 text-slate-100 rounded-3xl p-6 shadow-sm print-card">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-3">
+            <i data-lucide="signpost" class="w-5 h-5 text-teal-400"></i>
+            <span>台灣多元入學管道小筆記</span>
+          </h3>
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+            <div class="p-3 rounded-2xl bg-slate-700/60">
+              <span class="font-bold text-teal-300 block mb-0.5">1. 免試入學（就學區分發）</span>
+              採計國中教育會考與多元學習表現，可同時混填普通高中、技術型高中（高職）志願。
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-700/60">
+              <span class="font-bold text-amber-300 block mb-0.5">2. 特色招生專業群科甄選</span>
+              看重「術科實作測驗」而非單純看會考分數！適合動手能力強、對設計、電機、餐旅有專長的同學。
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-700/60">
+              <span class="font-bold text-orange-300 block mb-0.5">3. 五專優先免試 / 聯合免試</span>
+              全國跨區招生，五年一貫培養專業技術人才（如護理科、資工科、應外科），畢業即具副學士學位。
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-700/60">
+              <span class="font-bold text-emerald-300 block mb-0.5">4. 實用技能學程 / 建教合作班</span>
+              強調實務技能與職場體驗，免學費且部分班別提供津貼，適合想提早學得一技之長、減輕負擔的同學。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 親師生適性輔導討論筆記欄 (列印特別實用) -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/90 print-card">
+        <h4 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
+          <i data-lucide="messages-square" class="w-4 h-4 text-teal-600"></i>
+          <span>親師生適性輔導討論筆記（列印後可手寫紀錄）</span>
+        </h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-500">
+          <div class="border border-dashed border-slate-300 rounded-2xl p-3.5 min-h-[84px]">
+            <span class="font-bold text-slate-700 block mb-1">我的想法與想參觀的學校：</span>
+          </div>
+          <div class="border border-dashed border-slate-300 rounded-2xl p-3.5 min-h-[84px]">
+            <span class="font-bold text-slate-700 block mb-1">家長的觀察與建議：</span>
+          </div>
+          <div class="border border-dashed border-slate-300 rounded-2xl p-3.5 min-h-[84px]">
+            <span class="font-bold text-slate-700 block mb-1">導師 / 輔導老師建議：</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-white border-t border-slate-200/70 py-5 mt-10 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 夢想領航員｜台灣國中生適性升學探索系統</p>
+      <p>參考架構：教育部 108 課綱十二年國教適性揚才、各就學區招生生態與技職 15 群科</p>
+    </div>
+  </footer>
+
+  <!-- ==================== 核心資料庫、區域校正演算法與互動邏輯 ==================== -->
+  <script>
+    // 1. 台灣七大免試入學就學區生態與在地代表校資料庫
+    const REGIONS_DATA = {
+      zhongtou: {
+        id: 'zhongtou',
+        name: '中投區',
+        area: '臺中市、南投縣',
+        compRarityFactor: 0.62, // 綜高極稀有，權重乘數大幅調降
+        compBadge: '純綜高部極少・建議普高或大型高中職雙軌校',
+        summary: '中投區公立普通高中與優質技術型高中（如臺中高工、臺中家商、草屯商工等）群科極為完整，且特色招生專業群科名額豐富；但「綜合型高中」近年多已轉型，僅剩極少數學校（如大明高中、青年高中等部分學程）設有綜高部，選填時建議優先考慮普高或設有多元類科的高中職。',
+        dualTrackSchools: '臺中市立大甲高中、新社高中、東勢高工（附設綜合/多元學程）、明道中學、僑泰高中、嶺東高中、南投縣立旭光高中',
+        schoolsByCategory: {
+          elec_it: { public: '臺中高工、沙鹿高工、草屯商工、國立勤益科大(五專部)', private: '明道中學、僑泰高中、嶺東高中、致用高中' },
+          design: { public: '臺中高工(圖文傳播)、大甲高中(美工/廣告)、南投高中(美工)', private: '明道中學、大明高中、嶺東高中、青年高中' },
+          nursing: { public: '國立臺中科技大學（五專護理科/美容科）', private: '中臺科技大學(五專部)、弘光科技大學(五專部)' },
+          academic_stem: { public: '臺中一中、臺中女中、文華高中、臺中二中、興大附中、惠文高中、中興高中', private: '衛道中學、曉明女中、明道中學、立人高中' },
+          business: { public: '臺中家商、豐原高商、草屯商工、國立臺中科大(五專商管類)', private: '僑泰高中、嶺東高中、新民高中、明德高中' },
+          hospitality: { public: '霧峰農工(餐飲/食品)、興大附農(餐飲/食品)、水里商工', private: '明德高中、僑泰高中、青年高中、同德高中' },
+          language: { public: '臺中家商(應用英語)、豐原高商(應用英語)、國立臺中科大(五專應英/應日)', private: '新民高中、明道中學、僑泰高中、常春藤高中' },
+          academic_hum: { public: '臺中一中、臺中女中、文華高中、臺中二中、忠明高中、西苑高中、南投高中', private: '衛道中學、曉明女中、明道中學、弘文高中' },
+          mech: { public: '臺中高工、霧峰農工、東勢高工、沙鹿高工、埔里高工', private: '慈明高中、致用高中、光華高工' },
+          academic_bio: { public: '臺中一中、臺中女中、興大附中、文華高中、大里高中、中興高中', private: '衛道中學、曉明女中、明道中學' }
+        }
+      },
+      jibei: {
+        id: 'jibei',
+        name: '基北區',
+        area: '臺北市、新北市、基隆市',
+        compRarityFactor: 0.68,
+        compBadge: '公私立普高與技術型高中選擇極多・綜高佔比低',
+        summary: '基北區擁有全國最密集的公立普通高中、頂尖技術型高中（大安高工、松山工農、士林高商、新北高工等）及五專名校（北商大、臺北護大等）。由於單科型高職與普高資源極為豐富，純綜合型高中比例不高，建議直接依據學術或技職傾向鎖定目標。',
+        dualTrackSchools: '新北市立樟樹國際實創高中、泰山高中、瑞芳高工、基隆市立中山高中、臺北市立中正高中(多元選修)、莊敬高職、復興商工',
+        schoolsByCategory: {
+          elec_it: { public: '大安高工、新北高工、南港高工、松山工農、基隆商工', private: '開南中學、景文高中、南強工商' },
+          design: { public: '大安高工(圖文)、松山家商(廣設/室設)、樟樹實創高中(多媒體)', private: '復興商工、泰北高中、能仁家商、莊敬高職' },
+          nursing: { public: '國立臺北護理健康大學(五專部)、馬偕醫護管理專科學校', private: '康寧大學(五專部)、耕莘健康管理專科學校' },
+          academic_stem: { public: '建國中學、北一女中、師大附中、成功高中、松山高中、板橋高中、基隆高中', private: '薇閣高中、延平中學、東山高中、竹林高中' },
+          business: { public: '士林高商、松山家商、三重商工、國立臺北商業大學(五專部)', private: '育達高中、金甌女中、穀保家商' },
+          hospitality: { public: '淡水商工(餐飲/園藝)、瑞芳高工、基隆海事(烘焙/觀光)', private: '開平餐飲學校、莊敬高職、稻江護家、景文高中' },
+          language: { public: '士林高商(應英)、松山家商(應英)、國立臺北商業大學(五專應外)', private: '金甌女中、育達高中、靜修高中' },
+          academic_hum: { public: '建國中學、北一女中、中山女高、景美女中、政大附中、中和高中、海山高中', private: '延平中學、復興實中、再興中學、淡江高中' },
+          mech: { public: '大安高工、新北高工、南港高工、三重商工、木柵高工', private: '南強工商、清傳高商、開南中學' },
+          academic_bio: { public: '建國中學、北一女中、師大附中、成功高中、大同高中、新店高中', private: '薇閣高中、東山高中、延平中學' }
+        }
+      },
+      taolian: {
+        id: 'taolian',
+        name: '桃連區',
+        area: '桃園市、連江縣',
+        compRarityFactor: 0.72,
+        compBadge: '市立高中與大型雙軌私校林立・技職實作資源強',
+        summary: '桃連區近年增設多所市立普通高中，同時擁有北科附工、中壢高商、中壢家商等頂尖公立技職，以及規模龐大的私立雙軌高中職（同時設有普高與職業類科），對還在探索方向的學生非常友善。',
+        dualTrackSchools: '桃園市立壽山高中(普高+職科)、觀音高中、新興高中、治平高中、啟英高中、永平工商',
+        schoolsByCategory: {
+          elec_it: { public: '北科附工、中壢高商(資處)、楊梅高中(資訊/電子)', private: '新興高中、啟英高中、治平高中、健行科大(五專部)' },
+          design: { public: '壽山高中(廣告設計)、中壢家商(流行服飾)', private: '振聲高中、啟英高中、育達高中、新興高中' },
+          nursing: { public: '新生醫護管理專科學校（五專護理科/視光/口腔衛生）', private: '長庚科技大學（五專護理科）' },
+          academic_stem: { public: '武陵高中、中壢高中、桃園高中、內壢高中、陽明高中、平鎮高中', private: '復旦高中、振聲高中、新興高中' },
+          business: { public: '中壢高商、中壢家商、壽山高中(國貿)、北科附工', private: '育達高中、新興高中、治平高中' },
+          hospitality: { public: '中壢家商(家政/烘焙相關)、觀音高中(化工/實作)', private: '永平工商、啟英高中、育達高中、方曙商工' },
+          language: { public: '壽山高中(應用英語)、中壢家商(應用英語)', private: '育達高中、新興高中、治平高中、振聲高中' },
+          academic_hum: { public: '武陵高中、中壢高中、桃園高中、內壢高中、南崁高中、大園國際高中', private: '復旦高中、振聲高中、治平高中' },
+          mech: { public: '北科附工(機械/汽車/動力機械)、楊梅高中', private: '永平工商、新興高中、成功工商' },
+          academic_bio: { public: '武陵高中、中壢高中、桃園高中、內壢高中、永豐高中', private: '復旦高中、新興高中' }
+        }
+      },
+      zhumiao: {
+        id: 'zhumiao',
+        name: '竹苗區',
+        area: '新竹市、新竹縣、苗栗縣',
+        compRarityFactor: 0.75,
+        compBadge: '科技產業聚落強・電機資訊與數理學風鼎盛',
+        summary: '竹苗區緊鄰新竹科學園區，家長與學生對數理、資訊電機與工程領域關注度高。區內新竹高工、新竹高商、苗栗農工等公立技職口碑極佳，亦有多所兼具普通科與職業類科的學校可供選擇。',
+        dualTrackSchools: '新竹市立成德高中、香山高中(普高+資料處理/美工)、苗栗縣立苑裡高中、竹南高中(普高+化工)、光復高中、義民高中',
+        schoolsByCategory: {
+          elec_it: { public: '新竹高工、竹北高中(資訊)、苗栗農工、聯合大學(五專部)', private: '義民高中、光復高中、忠信學校' },
+          design: { public: '香山高中(美術工藝)、苗栗高商(多媒體設計)', private: '光復高中、義民高中、世界高中' },
+          nursing: { public: '仁德醫護管理專科學校（五專護理科/復健/調理保健）', private: '元培醫事科技大學(五專部)' },
+          academic_stem: { public: '竹科實中、新竹高中、新竹女中、竹北高中、建功高中、竹南高中', private: '曙光女中、義民高中、忠信學校、建臺高中' },
+          business: { public: '新竹高商、竹北高中(商業經營)、苗栗高商', private: '光復高中、義民高中、磐石高中' },
+          hospitality: { public: '苗栗農工(食品加工/家政)、大湖農工', private: '仰德高中、世界高中、光復高中、君毅高中' },
+          language: { public: '新竹高商(應用英語)、苗栗高商(應用英語)', private: '曙光女中、忠信學校、光復高中' },
+          academic_hum: { public: '新竹高中、新竹女中、竹北高中、建功高中、苗栗高中、苑裡高中', private: '曙光女中、義民高中、建臺高中' },
+          mech: { public: '新竹高工(機械/板金)、苗栗農工(機械/電機)、大湖農工', private: '磐石高中、光復高中、君毅高中' },
+          academic_bio: { public: '竹科實中、新竹高中、新竹女中、竹北高中、苗栗高中', private: '曙光女中、建臺高中' }
+        }
+      },
+      yunjiatainan: {
+        id: 'yunjiatainan',
+        name: '彰雲嘉南區',
+        area: '彰化縣、雲林縣、嘉義縣市、臺南市',
+        compRarityFactor: 0.74,
+        compBadge: '傳統技職名校群聚・五專與普高選擇多元',
+        summary: '彰雲嘉南區擁有深厚的工業、商業與農業技術底蘊（如彰師附工、臺南高工、臺南高商、嘉義高工、虎尾農工等），且有多所優質醫護與工商業五專，同時保留部分綜合型高中，升學與就業銜接非常紮實。',
+        dualTrackSchools: '彰化縣立和美高中、溪湖高中、雲林縣立斗六高中(多元選修)、嘉義縣立永慶高中、臺南市南光高中、長榮高中、慈幼工商',
+        schoolsByCategory: {
+          elec_it: { public: '彰師附工、臺南高工、嘉義高工、虎尾農工、新營高工', private: '南台科大(五專部)、崑山科大(五專部)、長榮高中' },
+          design: { public: '臺南高商(廣告設計)、嘉義高商(廣告設計)、員林家商', private: '長榮高中、亞洲餐旅、協志工商' },
+          nursing: { public: '國立臺南護理專科學校（五專護理科/老人服務/化妝品應用）', private: '中華醫事科技大學(五專部)、敏惠醫護管理專科學校、崇仁醫護管理專科學校' },
+          academic_stem: { public: '彰化高中、彰化女中、臺南一中、臺南女中、嘉義高中、嘉義女中、斗六高中', private: '精誠高中、興國高中、港明高中、瀛海高中' },
+          business: { public: '彰化高商、臺南高商、嘉義高商、員林家商、斗六家商', private: '長榮女中、光華高中、協同高中' },
+          hospitality: { public: '員林農工(食品)、西螺農工(食品)、嘉義家職(餐飲)、玉井工商', private: '亞洲餐旅學校、慈幼工商、達德商工、萬能工商' },
+          language: { public: '彰化高商(應英)、臺南高商(應英)、嘉義高商(應外)', private: '文藻(跨區五專熱門)、長榮高中、精誠高中' },
+          academic_hum: { public: '彰化女中、彰化高中、臺南女中、臺南一中、家齊高中、嘉義女中、虎尾高中', private: '精誠高中、港明高中、興國高中、聖功女中' },
+          mech: { public: '彰師附工、臺南高工、嘉義高工、永靖高工、北港農工、民雄農工', private: '慈幼工商、達德商工、大成商工' },
+          academic_bio: { public: '彰化高中、彰化女中、臺南一中、臺南女中、嘉義高中、斗六高中', private: '精誠高中、港明高中、興國高中' }
+        }
+      },
+      kaoping: {
+        id: 'kaoping',
+        name: '高屏區',
+        area: '高雄市、屏東縣',
+        compRarityFactor: 0.70,
+        compBadge: '高雄高工/雄商等公立名校強・五專外語與醫護資源豐富',
+        summary: '高屏區具備完整的重工業、數位軟體、海事水產與觀光餐旅產業鏈，高雄高工、高雄高商、三民家商、屏東高工等公立高職極具競爭力，更擁有文藻外語大學、輔英科大等全國知名的五專名校。',
+        dualTrackSchools: '高雄市立鼓山高中、楠梓高中、林園高中、屏東縣立大同高中、東港高中、中山工商、樹德家商、立志高中',
+        schoolsByCategory: {
+          elec_it: { public: '高雄高工、中正高工、屏東高工、海青工商(資訊)、岡山農工', private: '立志高中、中山工商、正修科大(五專部)' },
+          design: { public: '海青工商(廣告設計/美工/室設)、中華藝校、屏東高工(室設)', private: '樹德家商、三信家商、中山工商' },
+          nursing: { public: '輔英科技大學（五專護理科/助產/保健營養）', private: '育英醫護管理專科學校、樹人醫護管理專科學校、美和科技大學(五專部)' },
+          academic_stem: { public: '高雄中學、高雄女中、師大附中、鳳山高中、瑞祥高中、屏東高中、屏東女中', private: '道明中學、復華高中、正義高中' },
+          business: { public: '高雄高商、三民家商、鳳山商工、屏東高工(商業類)', private: '樹德家商、三信家商、中山工商' },
+          hospitality: { public: '三民家商(餐飲/觀光)、高雄餐旅大學附中、佳冬高農(食品)、恆春工商', private: '樹德家商、中山工商、高苑工商' },
+          language: { public: '高雄高商(應用英語)、三民家商(應用英語)、文藻外語大學(五專部)', private: '復華高中、道明中學、中山工商' },
+          academic_hum: { public: '高雄女中、高雄中學、鳳山高中、新莊高中、前鎮高中、屏東女中、潮州高中', private: '道明中學、明誠高中、復華高中' },
+          mech: { public: '高雄高工(機械/汽車/冷凍空調)、中正高工、岡山農工、屏東高工', private: '中山工商、立志高中、大榮高中' },
+          academic_bio: { public: '高雄中學、高雄女中、師大附中、鳳山高中、屏東高中', private: '道明中學、正義高中' }
+        }
+      },
+      eastisland: {
+        id: 'eastisland',
+        name: '宜花東及離島區',
+        area: '宜蘭縣、花蓮縣、臺東縣、澎湖/金門縣',
+        compRarityFactor: 0.85, // 宜花東部分國立高中職仍保留綜合高中學程，校正係數較高
+        compBadge: '部分國立學校仍設有綜合高中學程・在地技職與五專特色鮮明',
+        summary: '宜花東及離島區因地域特性，多所國立高中職（如蘭陽女中、羅東高商、花蓮高商、臺東高商或部分完全中學）仍保有多元學程或綜合高中彈性機制，在觀光餐旅、農業生態、電機實作與護理五專上具備極佳的在地發展優勢。',
+        dualTrackSchools: '宜蘭縣立南澳高中、花蓮縣立體育高中、國立玉里高中(普高+職科)、國立關山工商、國立金門農工、國立澎湖海事',
+        schoolsByCategory: {
+          elec_it: { public: '羅東高工、宜蘭高商(資處)、花蓮高工、臺東專科學校(高職部/五專部)', private: '四維高中、公東高工' },
+          design: { public: '宜蘭高商(多媒體設計)、花蓮高商(廣告設計)、臺東高商(廣告設計)', private: '公東高工(室內空間設計/木工家具設計)' },
+          nursing: { public: '國立臺東專科學校(五專部)、耕莘專校(宜蘭分部護理科)', private: '慈濟科技大學（五專護理科）' },
+          academic_stem: { public: '宜蘭高中、蘭陽女中、羅東高中、花蓮高中、花蓮女中、臺東高中、臺東女中', private: '慧燈中學、中道中學、海星高中' },
+          business: { public: '宜蘭高商、羅東高商、花蓮高商、臺東高商、澎湖海事', private: '四維高中、海星高中' },
+          hospitality: { public: '羅東高商(餐飲)、蘇澳海事(觀光/烘焙)、花蓮高農(餐飲/食品)、臺東高商(觀光)', private: '四維高中、海星高中' },
+          language: { public: '蘭陽女中(語文資優/雙語)、羅東高商(應英)、花蓮高商(應外)', private: '慧燈中學、海星高中' },
+          academic_hum: { public: '蘭陽女中、宜蘭高中、羅東高中、花蓮女中、花蓮高中、臺東女中、臺東高中', private: '慧燈中學、海星高中、四維高中' },
+          mech: { public: '羅東高工(機械/汽車)、花蓮高工(機械/汽車)、關山工商、金門農工', private: '公東高工' },
+          academic_bio: { public: '宜蘭高中、蘭陽女中、羅東高中、花蓮高中、花蓮女中、臺東高中', private: '慧燈中學、海星高中' }
+        }
+      }
+    };
+
+    // 2. 五大維度選項資料庫（已修正「不確定/探索中」權重，避免過度導向綜高）
+    const OPTIONS_DATA = {
+      interests: [
+        { id: 'int_mech', label: '動手實作 / 機械修理 / 拆裝模型', icon: 'wrench', weights: { academic: 1, vocational: 6, fiveYear: 3, comprehensive: 2 } },
+        { id: 'int_code', label: '程式設計 / 電競遊戲 / 電腦軟硬體', icon: 'laptop', weights: { academic: 3, vocational: 6, fiveYear: 5, comprehensive: 3 } },
+        { id: 'int_art', label: '繪畫設計 / 攝影剪輯 / 美感創作', icon: 'palette', weights: { academic: 2, vocational: 6, fiveYear: 4, comprehensive: 2 } },
+        { id: 'int_care', label: '與人溝通 / 照顧他人 / 志工服務', icon: 'heart-handshake', weights: { academic: 3, vocational: 3, fiveYear: 6, comprehensive: 2 } },
+        { id: 'int_lang', label: '閱讀寫作 / 外語影集 / 語言表達', icon: 'languages', weights: { academic: 5, vocational: 3, fiveYear: 5, comprehensive: 3 } },
+        { id: 'int_sci', label: '自然科學 / 動手做實驗 / 觀察生態', icon: 'flask-conical', weights: { academic: 6, vocational: 3, fiveYear: 3, comprehensive: 3 } },
+        { id: 'int_biz', label: '商業理財 / 規劃活動 / 社群行銷', icon: 'trending-up', weights: { academic: 3, vocational: 5, fiveYear: 4, comprehensive: 3 } },
+        { id: 'int_food', label: '烹飪烘焙 / 咖啡飲料 / 餐飲服務', icon: 'utensils', weights: { academic: 1, vocational: 6, fiveYear: 4, comprehensive: 2 } },
+        { id: 'int_explore', label: '興趣廣泛 / 還在多方嘗試中', icon: 'compass', weights: { academic: 4, vocational: 4, fiveYear: 2, comprehensive: 3 } }
+      ],
+      abilities: [
+        { id: 'abi_logic', label: '邏輯推理與數學運算', icon: 'brain', weights: { academic: 6, vocational: 4, fiveYear: 4, comprehensive: 3 } },
+        { id: 'abi_space', label: '空間立體感與結構觀察', icon: 'box', weights: { academic: 3, vocational: 6, fiveYear: 4, comprehensive: 2 } },
+        { id: 'abi_empathy', label: '同理心、傾聽與耐心陪伴', icon: 'heart-pulse', weights: { academic: 3, vocational: 3, fiveYear: 6, comprehensive: 2 } },
+        { id: 'abi_lead', label: '團隊領導、企劃與組織協調', icon: 'users', weights: { academic: 4, vocational: 4, fiveYear: 4, comprehensive: 4 } },
+        { id: 'abi_hand', label: '手眼協調與精細手作能力', icon: 'hand', weights: { academic: 1, vocational: 6, fiveYear: 4, comprehensive: 2 } },
+        { id: 'abi_create', label: '創意發想與美感配色', icon: 'lightbulb', weights: { academic: 2, vocational: 6, fiveYear: 4, comprehensive: 2 } },
+        { id: 'abi_write', label: '文字表達、說故事與簡報能力', icon: 'pen-tool', weights: { academic: 5, vocational: 3, fiveYear: 4, comprehensive: 3 } },
+        { id: 'abi_detail', label: '資料整理、細心度與按部就班', icon: 'list-checks', weights: { academic: 4, vocational: 4, fiveYear: 5, comprehensive: 3 } }
+      ],
+      subjects: [
+        { id: 'sub_chi', label: '國文', icon: 'book', weights: { academic: 5, vocational: 2, fiveYear: 3, comprehensive: 3 } },
+        { id: 'sub_eng', label: '英語', icon: 'globe', weights: { academic: 5, vocational: 3, fiveYear: 5, comprehensive: 3 } },
+        { id: 'sub_math', label: '數學', icon: 'calculator', weights: { academic: 6, vocational: 4, fiveYear: 3, comprehensive: 3 } },
+        { id: 'sub_sci', label: '自然（理化 / 生物 / 地科）', icon: 'atom', weights: { academic: 6, vocational: 4, fiveYear: 4, comprehensive: 3 } },
+        { id: 'sub_soc', label: '社會（歷史 / 地理 / 公民）', icon: 'landmark', weights: { academic: 5, vocational: 2, fiveYear: 3, comprehensive: 3 } },
+        { id: 'sub_art', label: '藝術與人文（視覺 / 音樂 / 表藝）', icon: 'music', weights: { academic: 2, vocational: 6, fiveYear: 4, comprehensive: 2 } },
+        { id: 'sub_tech', label: '資訊科技 / 生活科技', icon: 'cpu', weights: { academic: 2, vocational: 6, fiveYear: 5, comprehensive: 3 } },
+        { id: 'sub_home', label: '綜合活動 / 家政 / 童軍', icon: 'home', weights: { academic: 1, vocational: 5, fiveYear: 4, comprehensive: 2 } },
+        { id: 'sub_pe', label: '健康與體育', icon: 'activity', weights: { academic: 2, vocational: 3, fiveYear: 4, comprehensive: 2 } }
+      ],
+      personality: [
+        { id: 'per_extro', label: '外向活潑、喜歡認識新朋友', weights: { academic: 3, vocational: 4, fiveYear: 4, comprehensive: 3 } },
+        { id: 'per_calm', label: '安靜沉穩、喜歡專注在一件事上', weights: { academic: 4, vocational: 4, fiveYear: 4, comprehensive: 2 } },
+        { id: 'per_step', label: '重視穩定規範、喜歡按部就班', weights: { academic: 4, vocational: 4, fiveYear: 6, comprehensive: 2 } },
+        { id: 'per_innov', label: '喜歡挑戰創新、不喜歡一成不變', weights: { academic: 4, vocational: 5, fiveYear: 3, comprehensive: 4 } },
+        { id: 'per_help', label: '樂於助人、重視人際互動與關懷', weights: { academic: 3, vocational: 3, fiveYear: 6, comprehensive: 2 } },
+        { id: 'per_curious', label: '好奇心強、喜歡追根究柢問為什麼', weights: { academic: 6, vocational: 3, fiveYear: 3, comprehensive: 3 } },
+        { id: 'per_pragmatic', label: '務實求是、喜歡看到具體成果與作品', weights: { academic: 2, vocational: 6, fiveYear: 5, comprehensive: 2 } },
+        { id: 'per_unsure', label: '對未來還在摸索、希望保留選擇彈性', weights: { academic: 5, vocational: 4, fiveYear: 2, comprehensive: 3 } }
+      ],
+      dreams: [
+        { id: 'drm_skill', label: '想早點學一技之長、考取專業證照', weights: { academic: 1, vocational: 6, fiveYear: 5, comprehensive: 1 } },
+        { id: 'drm_eng', label: '想當工程師、科學家或醫師', weights: { academic: 6, vocational: 4, fiveYear: 3, comprehensive: 3 } },
+        { id: 'drm_shop', label: '想開一間自己的店或創業當老闆', weights: { academic: 2, vocational: 6, fiveYear: 4, comprehensive: 2 } },
+        { id: 'drm_nurse', label: '想從事醫療護理、照顧或助人工作', weights: { academic: 3, vocational: 2, fiveYear: 6, comprehensive: 2 } },
+        { id: 'drm_global', label: '想提升外語能力、出國留學或國際交流', weights: { academic: 5, vocational: 3, fiveYear: 5, comprehensive: 3 } },
+        { id: 'drm_uni', label: '目標考取頂尖大學、喜歡學術研究', weights: { academic: 6, vocational: 2, fiveYear: 2, comprehensive: 4 } },
+        { id: 'drm_stable', label: '希望未來工作穩定、兼顧生活品質', weights: { academic: 4, vocational: 4, fiveYear: 5, comprehensive: 3 } },
+        { id: 'drm_explore', label: '還沒明確職業夢想，希望高一先試探', weights: { academic: 5, vocational: 4, fiveYear: 2, comprehensive: 3 } }
+      ]
+    };
+
+    // 3. 台灣 15 職群與高中/五專科系資料庫（綁定 region schoolCategoryKey）
+    const TAIWAN_MAJORS_DB = [
+      {
+        schoolCategoryKey: 'elec_it',
+        title: '電機與電子群（資訊科 / 電子科 / 電機科）',
+        pathway: '技術型高中（高職）/ 五專',
+        keywords: ['int_code', 'int_mech', 'abi_logic', 'sub_tech', 'sub_math', 'sub_sci', 'drm_eng', 'drm_skill'],
+        learn: '學習電路設計、微電腦控制、程式語言、機器人感測與硬體維修實作，並輔導考取工業電子、電腦硬體裝修等乙丙級證照。',
+        career: '未來可升學國立科大（台科大、北科大等），成為半導體工程師、軟體工程師、自動化控制工程師或水電空調技師。'
+      },
+      {
+        schoolCategoryKey: 'design',
+        title: '設計群（廣告設計科 / 多媒體設計科 / 室內設計科）',
+        pathway: '技術型高中（高職）/ 五專',
+        keywords: ['int_art', 'abi_create', 'abi_hand', 'abi_space', 'sub_art', 'per_innov'],
+        learn: '培養素描繪畫、色彩學、平面排版、UI/UX 介面設計、3D 建模與影音剪輯能力，累積個人專屬設計作品集。',
+        career: '可成為平面/品牌設計師、遊戲美術與動畫師、室內設計師、自媒體視覺創作者，產業需求非常多元。'
+      },
+      {
+        schoolCategoryKey: 'nursing',
+        title: '護理科 / 醫事健康類科（五專一貫制）',
+        pathway: '五年制專科學校（五專）',
+        keywords: ['int_care', 'abi_empathy', 'abi_detail', 'sub_sci', 'sub_pe', 'per_help', 'per_step', 'drm_nurse', 'drm_stable'],
+        learn: '透過五年一貫專業課程與醫院臨床實習，學習基礎醫學、內外科護理、健康照護與溝通技巧，畢業即可報考護理師國考。',
+        career: '取得護理師執照後就業率極高、薪資穩定，亦可二技進修或朝向長照管理、公共衛生與專科護理師發展。'
+      },
+      {
+        schoolCategoryKey: 'academic_stem',
+        title: '普通高中：數理與工程學群（自然組 / 第二類組方向）',
+        pathway: '普通型高中（高二選班群）',
+        keywords: ['int_sci', 'int_code', 'abi_logic', 'sub_math', 'sub_sci', 'per_curious', 'drm_eng', 'drm_uni'],
+        learn: '高一打好各科基礎，高二選修深化數學、物理、化學與探究實作能力，透過高中自主學習與科學競賽，銜接大學理工資電科系。',
+        career: '銜接大學資訊工程、電機工程、機械、材料、物理或建築系，未來進入科技研發、AI 人工智慧與工程領域。'
+      },
+      {
+        schoolCategoryKey: 'business',
+        title: '商業與管理群（資料處理科 / 商業經營科 / 國際貿易科）',
+        pathway: '技術型高中（高職）/ 五專',
+        keywords: ['int_biz', 'abi_lead', 'abi_detail', 'sub_math', 'sub_soc', 'sub_tech', 'drm_shop', 'drm_stable'],
+        learn: '學習會計學、經濟學、數位行銷、電子商務、商業簡報與資料庫應用，培養商業頭腦與辦公室軟體專業證照。',
+        career: '未來可擔任電商營運企劃、財務會計人員、行銷專員、銀行金融人員，或運用商業知識自行創業。'
+      },
+      {
+        schoolCategoryKey: 'hospitality',
+        title: '餐旅群 / 食品群（餐飲管理科 / 烘焙科 / 觀光事業科）',
+        pathway: '技術型高中（高職）/ 實用技能學程',
+        keywords: ['int_food', 'abi_hand', 'abi_create', 'sub_home', 'per_pragmatic', 'per_extro', 'drm_shop', 'drm_skill'],
+        learn: '實作中西餐烹調、烘焙點心、飲品調製、餐飲服務禮儀與成本控管，考取中餐烹調、烘焙食品等技術士證照。',
+        career: '可成為專業主廚、烘焙師、咖啡師、星級飯店與航空旅遊服務人員，或開創屬於自己的特色餐飲品牌。'
+      },
+      {
+        schoolCategoryKey: 'language',
+        title: '外語群（應用英語科 / 應用日語科）',
+        pathway: '技術型高中（高職）/ 五專',
+        keywords: ['int_lang', 'abi_write', 'abi_empathy', 'sub_eng', 'sub_chi', 'per_extro', 'drm_global'],
+        learn: '強化外語聽說讀寫、商務英文簡報、觀光導覽與跨文化溝通，結合多益（TOEIC）或日檢（JLPT）檢定訓練。',
+        career: '銜接大學外語、國際企業、觀光休閒或傳播科系，未來適合外商公司、航空業、國際貿易或翻譯工作。'
+      },
+      {
+        schoolCategoryKey: 'academic_hum',
+        title: '普通高中：人文社會與財經法政學群（社會組 / 第一類組方向）',
+        pathway: '普通型高中（高二選班群）',
+        keywords: ['int_lang', 'int_biz', 'abi_write', 'abi_lead', 'sub_chi', 'sub_eng', 'sub_soc', 'drm_uni', 'drm_global', 'per_unsure'],
+        learn: '高一探索各學科，高二透過社會組班群培養深度閱讀思辨、社會議題探究、外語表達與邏輯論述能力。',
+        career: '銜接大學法律、商管財經、大眾傳播、心理、外文或教育學系，適合喜歡與人互動、分析社會趨勢的你。'
+      },
+      {
+        schoolCategoryKey: 'mech',
+        title: '機械群 / 動力機械群（機械科 / 汽車科 / 智慧自動化）',
+        pathway: '技術型高中（高職）/ 建教合作班',
+        keywords: ['int_mech', 'abi_space', 'abi_hand', 'sub_tech', 'per_pragmatic', 'drm_skill'],
+        learn: '學習電腦輔助繪圖（CAD）、CNC 數值控制機械加工、電動車與汽機車修護技術，實作比例高且貼近產業需求。',
+        career: '台灣精密機械與電動車產業發達，畢業可進入工具機大廠、航太維修、汽車品牌技術中心或升學科大機械系。'
+      },
+      {
+        schoolCategoryKey: 'academic_bio',
+        title: '普通高中：醫藥衛生與生命科學學群（第三類組方向）',
+        pathway: '普通型高中（高二選班群）',
+        keywords: ['int_sci', 'int_care', 'abi_detail', 'abi_logic', 'sub_sci', 'sub_eng', 'per_help', 'drm_eng', 'drm_uni'],
+        learn: '兼顧物理、化學與生物探究課程，訓練嚴謹的實驗觀察與科學邏輯，適合對人體奧秘、生技醫藥有熱忱的同學。',
+        career: '銜接大學醫學、藥學、物理治療、營養、生物科技或心理系，成為守護大眾健康的醫療專業人員。'
+      }
+    ];
+
+    // 狀態管理
+    let currentStep = 1;
+    const totalSteps = 5;
+    let selectedRegionId = 'zhongtou'; // 預設中投區
+    let lastGeneratedReportText = ''; // 用於一鍵複製
+
+    const selectedState = {
+      interests: new Set(),
+      abilities: new Set(),
+      subjects: new Set(),
+      personality: new Set(),
+      dreams: new Set()
+    };
+
+    // ==================== 初始化畫面元件 ====================
+    function initAll() {
+      renderRegionCards();
+      selectRegion('zhongtou', false);
+      renderCardTags('interests', 'interests-tags', 'orange');
+      renderCardTags('abilities', 'abilities-tags', 'teal');
+      renderCardTags('subjects', 'subjects-tags', 'indigo');
+      renderSimpleTags('personality', 'personality-tags', 'amber');
+      renderPillTags('dreams', 'dreams-tags');
+      lucide.createIcons();
+    }
+
+    function renderRegionCards() {
+      const container = document.getElementById('region-cards-grid');
+      container.innerHTML = Object.values(REGIONS_DATA).map(reg => `
+        <button type="button" id="region-card-${reg.id}" onclick="selectRegion('${reg.id}', true)"
+          class="tag-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-teal-400 flex items-start justify-between gap-2">
+          <div>
+            <div class="font-extrabold text-base text-slate-800 flex items-center gap-1.5">
+              <span>${reg.name}</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-0.5">${reg.area}</div>
+          </div>
+          <div class="region-check w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition">
+            <i data-lucide="check" class="w-3.5 h-3.5 text-white hidden"></i>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectRegion(regionId, showNotification = false) {
+      selectedRegionId = regionId;
+      const reg = REGIONS_DATA[regionId];
+
+      // 更新卡片選取樣式
+      Object.keys(REGIONS_DATA).forEach(id => {
+        const card = document.getElementById(`region-card-${id}`);
+        const checkCircle = card.querySelector('.region-check');
+        const checkIcon = checkCircle.querySelector('svg, i');
+        if (id === regionId) {
+          card.classList.remove('border-slate-200', 'bg-white');
+          card.classList.add('border-teal-600', 'bg-teal-50/60', 'shadow-xs');
+          checkCircle.classList.remove('border-slate-300');
+          checkCircle.classList.add('border-teal-600', 'bg-teal-600');
+          if (checkIcon) checkIcon.classList.remove('hidden');
+        } else {
+          card.classList.add('border-slate-200', 'bg-white');
+          card.classList.remove('border-teal-600', 'bg-teal-50/60', 'shadow-xs');
+          checkCircle.classList.add('border-slate-300');
+          checkCircle.classList.remove('border-teal-600', 'bg-teal-600');
+          if (checkIcon) checkIcon.classList.add('hidden');
+        }
+      });
+
+      // 更新即時提示橫幅內容
+      document.getElementById('region-info-title').textContent = `${reg.name}（${reg.area}）升學環境與學制提示`;
+      document.getElementById('region-comp-badge').textContent = reg.compBadge;
+      document.getElementById('region-info-desc').textContent = reg.summary;
+      document.getElementById('region-dual-schools').textContent = reg.dualTrackSchools;
+
+      if (showNotification) {
+        showToast(`已切換就學區為「${reg.name}」，分析報告將自動匹配該區代表校！`);
+      }
+    }
+
+    function renderCardTags(category, containerId, accent) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = OPTIONS_DATA[category].map(item => `
+        <button type="button" data-cat="${category}" data-id="${item.id}" onclick="toggleTag('${category}', '${item.id}', this)"
+          class="tag-btn text-left p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-${accent}-300 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 icon-box transition">
+            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+          </div>
+          <span class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">${item.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderSimpleTags(category, containerId, accent) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = OPTIONS_DATA[category].map(item => `
+        <button type="button" data-cat="${category}" data-id="${item.id}" onclick="toggleTag('${category}', '${item.id}', this)"
+          class="tag-btn text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-${accent}-300 flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-bold text-slate-700">${item.label}</span>
+          <div class="w-5 h-5 rounded-full border-2 border-slate-300 check-dot flex items-center justify-center shrink-0 transition"></div>
+        </button>
+      `).join('');
+    }
+
+    function renderPillTags(category, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = OPTIONS_DATA[category].map(item => `
+        <button type="button" data-cat="${category}" data-id="${item.id}" onclick="toggleTag('${category}', '${item.id}', this)"
+          class="tag-btn px-3.5 py-2 rounded-full border-2 border-slate-200 bg-white hover:border-rose-300 text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5">
+          <span class="pill-dot w-2 h-2 rounded-full bg-rose-300 transition"></span>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleTag(category, id, btnEl) {
+      const set = selectedState[category];
+      if (set.has(id)) {
+        set.delete(id);
+      } else {
+        set.add(id);
+      }
+      updateTagVisual(category, id, btnEl, set.has(id));
+    }
+
+    function updateTagVisual(category, id, btnEl, isSelected) {
+      const colorMap = {
+        interests: { border: 'border-orange-500', bg: 'bg-orange-50/70', iconBg: 'bg-orange-500', iconText: 'text-white' },
+        abilities: { border: 'border-teal-600', bg: 'bg-teal-50/70', iconBg: 'bg-teal-600', iconText: 'text-white' },
+        subjects: { border: 'border-indigo-600', bg: 'bg-indigo-50/70', iconBg: 'bg-indigo-600', iconText: 'text-white' },
+        personality: { border: 'border-amber-500', bg: 'bg-amber-50/70' },
+        dreams: { border: 'border-rose-500', bg: 'bg-rose-50' }
+      };
+      const cfg = colorMap[category];
+
+      if (isSelected) {
+        btnEl.classList.remove('border-slate-200', 'bg-white');
+        btnEl.classList.add(cfg.border, cfg.bg);
+        const iconBox = btnEl.querySelector('.icon-box');
+        if (iconBox) {
+          iconBox.classList.remove('bg-slate-100', 'text-slate-600');
+          iconBox.classList.add(cfg.iconBg, cfg.iconText);
+        }
+        const checkDot = btnEl.querySelector('.check-dot');
+        if (checkDot) {
+          checkDot.classList.remove('border-slate-300');
+          checkDot.classList.add('border-amber-500', 'bg-amber-500');
+        }
+        const pillDot = btnEl.querySelector('.pill-dot');
+        if (pillDot) {
+          pillDot.classList.remove('bg-rose-300');
+          pillDot.classList.add('bg-rose-500');
+          btnEl.classList.add('text-rose-700');
+        }
+      } else {
+        btnEl.classList.add('border-slate-200', 'bg-white');
+        btnEl.classList.remove(cfg.border, cfg.bg, 'text-rose-700');
+        const iconBox = btnEl.querySelector('.icon-box');
+        if (iconBox) {
+          iconBox.classList.add('bg-slate-100', 'text-slate-600');
+          iconBox.classList.remove(cfg.iconBg, cfg.iconText);
+        }
+        const checkDot = btnEl.querySelector('.check-dot');
+        if (checkDot) {
+          checkDot.classList.add('border-slate-300');
+          checkDot.classList.remove('border-amber-500', 'bg-amber-500');
+        }
+        const pillDot = btnEl.querySelector('.pill-dot');
+        if (pillDot) {
+          pillDot.classList.add('bg-rose-300');
+          pillDot.classList.remove('bg-rose-500');
+        }
+      }
+    }
+
+    // 步驟切換控制
+    const STEP_TITLES = [
+      '',
+      '步驟 1 / 5：選擇所在就學區',
+      '步驟 2 / 5：探索興趣偏好與個人能力',
+      '步驟 3 / 5：盤點優勢科目與學習風格',
+      '步驟 4 / 5：認識個性特質與價值觀',
+      '步驟 5 / 5：描繪未來夢想與生活期待'
+    ];
+
+    function goToStep(step) {
+      if (step < 1 || step > totalSteps) return;
+      currentStep = step;
+
+      for (let i = 1; i <= totalSteps; i++) {
+        const panel = document.getElementById(`step-${i}`);
+        const tab = document.getElementById(`tab-step-${i}`);
+        if (i === currentStep) {
+          panel.classList.remove('hidden');
+          tab.className = 'step-tab py-2 px-1 rounded-xl text-xs font-bold text-center border transition bg-teal-600 text-white border-teal-600 shadow-2xs';
+        } else {
+          panel.classList.add('hidden');
+          const hasData = checkStepHasData(i);
+          tab.className = hasData
+            ? 'step-tab py-2 px-1 rounded-xl text-xs font-bold text-center border transition bg-teal-50 text-teal-700 border-teal-200 hover:border-teal-400'
+            : 'step-tab py-2 px-1 rounded-xl text-xs font-bold text-center border transition bg-white text-slate-500 border-slate-200 hover:border-teal-300';
+        }
+      }
+
+      const percent = currentStep * 20;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+      document.getElementById('step-indicator-text').textContent = STEP_TITLES[currentStep];
+      document.getElementById('step-percent-text').textContent = `完成度 ${percent}%`;
+
+      document.getElementById('btn-prev').disabled = currentStep === 1;
+      if (currentStep === totalSteps) {
+        document.getElementById('btn-next').classList.add('hidden');
+        document.getElementById('btn-analyze').classList.remove('hidden');
+      } else {
+        document.getElementById('btn-next').classList.remove('hidden');
+        document.getElementById('btn-analyze').classList.add('hidden');
+      }
+    }
+
+    function checkStepHasData(step) {
+      if (step === 1) return Boolean(selectedRegionId);
+      if (step === 2) return selectedState.interests.size > 0 || selectedState.abilities.size > 0 || document.getElementById('interests-abilities-custom').value.trim() !== '';
+      if (step === 3) return selectedState.subjects.size > 0;
+      if (step === 4) return selectedState.personality.size > 0;
+      if (step === 5) return selectedState.dreams.size > 0 || document.getElementById('dreams-custom').value.trim() !== '';
+      return false;
+    }
+
+    function nextStep() {
+      if (currentStep < totalSteps) goToStep(currentStep + 1);
+    }
+
+    function prevStep() {
+      if (currentStep > 1) goToStep(currentStep - 1);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'warn' ? 'bg-amber-600 text-white' : 'bg-slate-800 text-white';
+      toast.className = `${colors} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 pointer-events-auto fade-in`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // 一鍵填入範例資料（演示「還在摸索但偏向實作與科技」的典型中投區國中生）
+    function fillSampleData() {
+      clearSelectionsOnly();
+      selectRegion('zhongtou', false);
+
+      const samples = {
+        interests: ['int_code', 'int_explore'],
+        abilities: ['abi_logic', 'abi_hand'],
+        subjects: ['sub_tech', 'sub_math', 'sub_sci'],
+        personality: ['per_pragmatic', 'per_unsure'],
+        dreams: ['drm_skill', 'drm_explore']
+      };
+
+      Object.entries(samples).forEach(([cat, ids]) => {
+        ids.forEach(id => {
+          selectedState[cat].add(id);
+          const btn = document.querySelector(`button[data-cat="${cat}"][data-id="${id}"]`);
+          if (btn) updateTagVisual(cat, id, btn, true);
+        });
+      });
+
+      document.querySelector('input[name="learningStyle"][value="balanced"]').checked = true;
+      document.getElementById('interests-abilities-custom').value = '喜歡電腦組裝與生活科技實作，曾參加學校資訊社';
+      document.getElementById('dreams-custom').value = '我對電腦資訊很有興趣，但也怕太早選高職會不會限制未來？聽說中投區綜合型高中很少，想知道有哪些彈性選擇！';
+      document.getElementById('student-name').value = '九年五班 林子軒（範例）';
+
+      document.getElementById('result-section').classList.add('hidden');
+      document.getElementById('wizard-section').classList.remove('hidden');
+      goToStep(5);
+      showToast('已填入範例同學資料（中投區・探索型學生），請點擊「開始生成升學分析報告」！');
+    }
+
+    function clearSelectionsOnly() {
+      Object.keys(selectedState).forEach(cat => {
+        selectedState[cat].clear();
+        document.querySelectorAll(`button[data-cat="${cat}"]`).forEach(btn => {
+          updateTagVisual(cat, btn.dataset.id, btn, false);
+        });
+      });
+      document.getElementById('interests-abilities-custom').value = '';
+      document.getElementById('dreams-custom').value = '';
+      document.getElementById('student-name').value = '';
+    }
+
+    function resetAll() {
+      clearSelectionsOnly();
+      document.getElementById('result-section').classList.add('hidden');
+      document.getElementById('loading-section').classList.add('hidden');
+      document.getElementById('wizard-section').classList.remove('hidden');
+      document.getElementById('btn-reset-top').classList.add('hidden');
+      goToStep(1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 核心演算法：四大升學學制契合度 + 綜高區域校數校正 ====================
+    function calculatePathwayScores(region) {
+      // 基礎分（綜高起始分較低，避免預設過高）
+      const raw = {
+        academic: 12,      // 普通型高中
+        vocational: 12,    // 技術型高中（高職）
+        fiveYear: 10,      // 五年制專科學校（五專）
+        comprehensive: 6   // 綜合型高中（綜高）
+      };
+
+      // 累加五大維度標籤權重
+      Object.entries(selectedState).forEach(([cat, idSet]) => {
+        idSet.forEach(id => {
+          const item = OPTIONS_DATA[cat].find(x => x.id === id);
+          if (item && item.weights) {
+            raw.academic += item.weights.academic || 0;
+            raw.vocational += item.weights.vocational || 0;
+            raw.fiveYear += item.weights.fiveYear || 0;
+            raw.comprehensive += item.weights.comprehensive || 0;
+          }
+        });
+      });
+
+      // 學習風格加權（針對未定性學生：偏理解導向普高，偏實作導向高職）
+      const style = document.querySelector('input[name="learningStyle"]:checked')?.value || 'balanced';
+      if (style === 'theory') {
+        raw.academic += 11;
+        raw.comprehensive += 3;
+      } else if (style === 'hands_on') {
+        raw.vocational += 11;
+        raw.fiveYear += 6;
+      } else {
+        // 兩者並重、還在探索：務實分流給普高(高二選班群)與高職(跨群探索)，而非全灌給綜高
+        raw.academic += 7;
+        raw.vocational += 6;
+        raw.comprehensive += 4;
+      }
+
+      // 導入「區域校數稀有度校正係數」：依據該就學區實際綜高多寡動態調整權重
+      raw.comprehensive = Math.round(raw.comprehensive * (region.compRarityFactor || 0.68));
+
+      // 正規化為 42% ~ 96% 的直觀適配度指標
+      const maxVal = Math.max(raw.academic, raw.vocational, raw.fiveYear, raw.comprehensive, 1);
+      const normalize = (val, isComp = false) => {
+        const base = Math.round((val / maxVal) * 85 + 9);
+        // 確保綜高在稀有區域不會輕易暴衝
+        return isComp ? Math.min(82, Math.max(38, base)) : Math.min(96, Math.max(46, base));
+      };
+
+      const results = [
+        {
+          key: 'vocational',
+          name: '技術型高中（高職）',
+          subtitle: '學一技之長・專業實作與考照・升學國立科大雙軌並進',
+          score: normalize(raw.vocational),
+          color: 'from-orange-500 to-amber-500',
+          badgeBg: 'bg-orange-100 text-orange-700',
+          note: ''
+        },
+        {
+          key: 'academic',
+          name: '普通型高中',
+          subtitle: '高一打底、高二再選班群・深化學科知識・銜接一般大學學群',
+          score: normalize(raw.academic),
+          color: 'from-teal-600 to-emerald-500',
+          badgeBg: 'bg-teal-100 text-teal-700',
+          note: ''
+        },
+        {
+          key: 'fiveYear',
+          name: '五年制專科學校（五專）',
+          subtitle: '五年一貫專業養成・免統測學測壓力・銜接職場或二技',
+          score: normalize(raw.fiveYear),
+          color: 'from-indigo-500 to-blue-500',
+          badgeBg: 'bg-indigo-100 text-indigo-700',
+          note: ''
+        },
+        {
+          key: 'comprehensive',
+          name: '綜合型高中（綜高）',
+          subtitle: '高一不分流試探・高二再分流學術或專門學程',
+          score: normalize(raw.comprehensive, true),
+          color: 'from-purple-500 to-pink-500',
+          badgeBg: 'bg-purple-100 text-purple-700',
+          note: `※ 區域現況提醒：目前${region.name}純綜合型高中校數極少，選填志願前請務必確認該校是否仍招收綜高部；建議可同步考慮本區「同時設有普通科與職業類科」的雙軌彈性學校。`
+        }
+      ];
+
+      results.sort((a, b) => b.score - a.score);
+      return results;
+    }
+
+    // 判斷是否屬於「探索型 / 未定性」學生（觸發雙軌彈性校策略建議）
+    function isExploratoryStudent(pathwayScores) {
+      const hasExploreTag = selectedState.interests.has('int_explore') ||
+        selectedState.personality.has('per_unsure') ||
+        selectedState.dreams.has('drm_explore');
+      const spread = pathwayScores[0].score - pathwayScores[pathwayScores.length - 1].score;
+      return hasExploreTag || spread <= 16;
+    }
+
+    function collectStudentProfile() {
+      const getLabels = (cat) => Array.from(selectedState[cat]).map(id => {
+        const found = OPTIONS_DATA[cat].find(x => x.id === id);
+        return found ? found.label : id;
+      });
+
+      const styleMap = {
+        theory: '偏好理解原理與知識探索',
+        hands_on: '偏好動手做與實務操作',
+        balanced: '理論與實作並重、還在探索'
+      };
+      const styleVal = document.querySelector('input[name="learningStyle"]:checked')?.value || 'balanced';
+      const region = REGIONS_DATA[selectedRegionId] || REGIONS_DATA.zhongtou;
+
+      return {
+        studentName: document.getElementById('student-name').value.trim() || '同學',
+        region: region,
+        interests: getLabels('interests'),
+        abilities: getLabels('abilities'),
+        intAbiCustom: document.getElementById('interests-abilities-custom').value.trim(),
+        subjects: getLabels('subjects'),
+        personality: getLabels('personality'),
+        learningStyle: styleMap[styleVal],
+        learningStyleVal: styleVal,
+        dreams: getLabels('dreams'),
+        dreamsCustom: document.getElementById('dreams-custom').value.trim(),
+        selectedIds: new Set([
+          ...selectedState.interests,
+          ...selectedState.abilities,
+          ...selectedState.subjects,
+          ...selectedState.personality,
+          ...selectedState.dreams
+        ])
+      };
+    }
+
+    // ==================== 本地端智慧規則分析備援引擎 (含就學區代表校匹配) ====================
+    function generateLocalFallbackReport(profile, pathwayScores) {
+      const top1 = pathwayScores[0];
+      const top2 = pathwayScores[1];
+      const reg = profile.region;
+
+      // 依據標籤命中率篩選最適合的 4 個科系/職群，並自動填入該就學區的公私立代表校
+      const scoredMajors = TAIWAN_MAJORS_DB.map(major => {
+        let matchCount = 0;
+        major.keywords.forEach(kw => {
+          if (profile.selectedIds.has(kw)) matchCount += 2;
+        });
+        return { ...major, matchCount };
+      }).sort((a, b) => b.matchCount - a.matchCount);
+
+      const top4Majors = scoredMajors.slice(0, 4).map(m => {
+        const schoolInfo = reg.schoolsByCategory[m.schoolCategoryKey] || { public: '請參考當地公立高中職簡章', private: '請參考當地私立高中職簡章' };
+        return {
+          name: m.title,
+          pathwayType: m.pathway,
+          whatYouLearn: m.learn,
+          futureCareer: m.career,
+          publicSchools: schoolInfo.public,
+          privateSchools: schoolInfo.private
+        };
+      });
+
+      const interestStr = profile.interests.length ? profile.interests.slice(0, 3).join('、') : '多元探索';
+      const abilityStr = profile.abilities.length ? profile.abilities.slice(0, 3).join('、') : '獨特潛能';
+      const subjectStr = profile.subjects.length ? profile.subjects.join('、') : '跨領域科目';
+
+      const pathwayReasonMap = {
+        vocational: `你具備「${abilityStr}」的特質，且對「${interestStr}」有高度熱情。在${reg.name}擁有非常完整的技術型高中群科資源，高職強調動手實作與專業證照訓練，能把興趣轉化為帶得走的實力，未來也能透過統測升學國立科技大學！`,
+        academic: `你在「${subjectStr}」展現了良好的學習潛力，並擁有「${abilityStr}」的優勢。目前普通型高中在高一皆採不分班群教學，高二才依據性向分組，對於希望保留大學多元科系選擇彈性的你而言，是最穩健且資源最豐富的延後分流管道。`,
+        fiveYear: `結合你「${abilityStr}」與「${interestStr}」的傾向，五專提供五年一貫的專業養成教育，免去高三升學大考的重複壓力，能在完整實習與專業訓練中穩健取得副學士學位與專業證照。`,
+        comprehensive: `你具備跨領域探索特質，綜合型高中讓你在高一先修習基礎學科並試探職業學程，高二再決定走學術或專門路線。不過提醒你，目前${reg.name}純綜高部校數較少，建議可同步評估本區同時設有普通科與職業類科的學校。`
+      };
+
+      const strengthsText = `從你的探索結果來看，你是一位擁有「${abilityStr}」亮點的學生！\n\n當你把對「${interestStr}」的熱情，結合你在「${subjectStr}」的學習基礎時，會展現出很棒的發展潛力。${profile.dreamsCustom ? `特別是你提到「${profile.dreamsCustom}」，這份對未來的思考與自我覺察，已經讓你比許多同齡同學更清楚方向了！` : '只要選對能發揮實作或思考舞台的學習環境，你一定能建立滿滿的成就感。'}`;
+
+      const actionSteps = [
+        `針對「${reg.name}」的推薦代表校（如 ${top4Majors[0].publicSchools.split('、')[0]} 或 ${top4Majors[0].privateSchools.split('、')[0]}），上網查詢其科系課程地圖與特色招生簡章，並參加學校開放日（Open House）。`,
+        `報名參加國中端舉辦的「技藝教育課程」或寒暑假高中職體驗營，親手操作看看自己是否喜歡「${top4Majors[0].name.split('（')[0]}」的實際上課內容。`,
+        `把握國中階段的「${subjectStr.split('、')[0] || '基礎科目'}」與英語閱讀能力，無論未來選擇普通高中、高職或五專，良好的基礎學科與英文能力都是最強加分項。`,
+        `列印這份輔導紀錄表，帶著「${reg.name}代表學校參考名單」與父母、導師或學校輔導老師討論，評估通勤距離與家庭期待，排出最適合自己的志願序！`
+      ];
+
+      const encouragement = `親愛的${profile.studentName}，升學不是一場只有單一跑道的比賽，而是一場尋找「最適合自己發光舞台」的旅程。在${reg.name}有許多優質的高中職與五專等著你去探索，相信自己的優勢，勇敢踏出第一步吧！`;
+
+      return {
+        isAI: false,
+        top1Reason: pathwayReasonMap[top1.key],
+        top2Reason: pathwayReasonMap[top2.key],
+        strengthsAnalysis: strengthsText,
+        recommendedMajors: top4Majors,
+        actionSteps: actionSteps,
+        encouragement: encouragement
+      };
+    }
+
+    // ==================== Gemini API 串接 (含就學區代表校上下文與指數退避重試) ====================
+    async function fetchGeminiAnalysis(profile, pathwayScores) {
+      const apiKey = ""; // 執行環境自動提供
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const reg = profile.region;
+      const fallbackBase = generateLocalFallbackReport(profile, pathwayScores);
+
+      const systemPrompt = `你是一位親切、專業且深諳台灣十二年國教升學制度與各就學區真實招生生態的國中生涯輔導老師。
+請特別注意台灣現況：近年多數「綜合型高中」已轉型回普通高中或技術型高中，各就學區純綜高部所剩極少，因此對「還在摸索/希望保留彈性」的學生，應務實引導至「普通型高中（高二選班群）」或「同時設有普通科與職業類科的雙軌彈性學校」，切勿盲目推崇綜合型高中。
+請使用繁體中文（台灣教育現場用語），語氣溫暖鼓勵、具體實用。`;
+
+      const userPrompt = `請為以下台灣國中生撰寫個人化升學分析報告：
+- 學生稱呼：${profile.studentName}
+- 所在就學區：${reg.name}（${reg.area}）
+- 該區升學環境特色：${reg.summary}
+- 興趣偏好：${profile.interests.join('、') || '無勾選'}
+- 個人能力：${profile.abilities.join('、') || '無勾選'}
+- 補充經驗：${profile.intAbiCustom || '無'}
+- 優勢科目：${profile.subjects.join('、') || '無勾選'}（學習偏好：${profile.learningStyle}）
+- 個性與價值觀：${profile.personality.join('、') || '無勾選'}
+- 未來夢想與自述：${profile.dreams.join('、') || '無勾選'} ${profile.dreamsCustom ? `(自述：${profile.dreamsCustom})` : ''}
+- 系統計算學制契合度排序（已含區域校數校正）：
+  1. ${pathwayScores[0].name} (${pathwayScores[0].score}%)
+  2. ${pathwayScores[1].name} (${pathwayScores[1].score}%)
+  3. ${pathwayScores[2].name} (${pathwayScores[2].score}%)
+  4. ${pathwayScores[3].name} (${pathwayScores[3].score}%)
+
+請嚴格依照 JSON Schema 回傳，recommendedMajors 需包含 4 個最適合的科系/職群，並精準列出該生所在「${reg.name}」的公立與私立代表性學校名稱。`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              top1Reason: { type: "STRING" },
+              top2Reason: { type: "STRING" },
+              strengthsAnalysis: { type: "STRING" },
+              recommendedMajors: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    name: { type: "STRING" },
+                    pathwayType: { type: "STRING" },
+                    whatYouLearn: { type: "STRING" },
+                    futureCareer: { type: "STRING" },
+                    publicSchools: { type: "STRING", description: `${reg.name}代表性公立學校` },
+                    privateSchools: { type: "STRING", description: `${reg.name}代表性私立學校` }
+                  },
+                  required: ["name", "pathwayType", "whatYouLearn", "futureCareer", "publicSchools", "privateSchools"]
+                }
+              },
+              actionSteps: {
+                type: "ARRAY",
+                items: { type: "STRING" }
+              },
+              encouragement: { type: "STRING" }
+            },
+            required: ["top1Reason", "top2Reason", "strengthsAnalysis", "recommendedMajors", "actionSteps", "encouragement"]
+          }
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 16000);
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) throw new Error('Empty AI response');
+
+          const parsed = JSON.parse(rawText);
+          return { ...parsed, isAI: true };
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+          } else {
+            return fallbackBase;
+          }
+        }
+      }
+    }
+
+    // ==================== 啟動分析與渲染報告 ====================
+    async function startAnalysis() {
+      const profile = collectStudentProfile();
+
+      if (profile.selectedIds.size === 0 && !profile.intAbiCustom && !profile.dreamsCustom) {
+        showToast('請至少勾選幾個興趣、能力或科目，或是點選右上角「一鍵填入範例」試試看喔！', 'warn');
+        goToStep(2);
+        return;
+      }
+
+      document.getElementById('wizard-section').classList.add('hidden');
+      document.getElementById('result-section').classList.add('hidden');
+      document.getElementById('loading-section').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const pathwayScores = calculatePathwayScores(profile.region);
+      document.getElementById('loading-status-text').textContent = `正在結合「${profile.region.name}」招生學制生態與你的個人特質...`;
+
+      let reportData;
+      try {
+        reportData = await fetchGeminiAnalysis(profile, pathwayScores);
+      } catch (e) {
+        reportData = generateLocalFallbackReport(profile, pathwayScores);
+      }
+
+      renderReport(profile, pathwayScores, reportData);
+    }
+
+    function renderReport(profile, pathwayScores, report) {
+      document.getElementById('loading-section').classList.add('hidden');
+      document.getElementById('result-section').classList.remove('hidden');
+      document.getElementById('btn-reset-top').classList.remove('hidden');
+
+      const reg = profile.region;
+      document.getElementById('report-student-title').textContent = profile.studentName;
+      document.getElementById('print-student-name').textContent = profile.studentName;
+      document.getElementById('print-region-name').textContent = reg.name;
+      document.getElementById('report-region-badge').textContent = `${reg.name}（${reg.area}）`;
+      document.getElementById('majors-region-name').textContent = reg.name;
+
+      const today = new Date();
+      document.getElementById('print-date').textContent = `${today.getFullYear()} 年 ${today.getMonth() + 1} 月 ${today.getDate()} 日`;
+      document.getElementById('analysis-mode-badge').textContent = report.isAI
+        ? 'Gemini AI 在地化升學深度解析'
+        : '在地化適性升學智慧分析完成';
+
+      // 摘要標籤
+      const intAbi = [...profile.interests, ...profile.abilities];
+      if (profile.intAbiCustom) intAbi.push(profile.intAbiCustom);
+      document.getElementById('summary-interests-abilities').textContent = intAbi.length ? intAbi.join('、') : '多元探索中';
+
+      const subPer = [...profile.subjects, ...profile.personality, profile.learningStyle, ...profile.dreams];
+      document.getElementById('summary-subjects-personality').textContent = subPer.length ? subPer.join('、') : '跨領域潛力';
+
+      // 判斷是否顯示「雙軌彈性校」輔導策略橫幅
+      const dualBox = document.getElementById('dual-track-strategy-box');
+      if (isExploratoryStudent(pathwayScores)) {
+        dualBox.classList.remove('hidden');
+        document.getElementById('dual-track-region-label').textContent = reg.name;
+        document.getElementById('dual-track-schools-list').textContent = reg.dualTrackSchools;
+        document.getElementById('dual-track-strategy-text').textContent =
+          `因為你目前對未來仍保有探索空間，且${reg.name}純「綜合型高中」校數有限，建議在選填志願時，除了考慮普通型高中（高二再選班群）之外，也可以優先關注區內「同時設有普通科與職業類科」的學校！萬一高一就讀後發現志趣轉換，校內轉科／轉學制的適應門檻遠低於跨校轉學。`;
+      } else {
+        dualBox.classList.add('hidden');
+      }
+
+      // 渲染四大升學學制契合度長條圖（含綜高區域現況提醒）
+      const barsContainer = document.getElementById('pathway-bars-container');
+      barsContainer.innerHTML = pathwayScores.map((item, idx) => `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold ${item.badgeBg}">第 ${idx + 1} 順位</span>
+              <span class="font-bold text-sm sm:text-base text-slate-800">${item.name}</span>
+            </div>
+            <span class="font-extrabold text-base sm:text-lg text-slate-800">${item.score}%</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-1.5">${item.subtitle}</p>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r ${item.color} rounded-full transition-all duration-700" style="width: ${item.score}%"></div>
+          </div>
+          ${item.note ? `<p class="text-xs text-purple-800 bg-purple-50/80 border border-purple-200/70 rounded-xl px-3 py-1.5 mt-2 leading-relaxed">${item.note}</p>` : ''}
+        </div>
+      `).join('');
+
+      // 第一與第二推薦學制說明
+      document.getElementById('top-pathway-1-name').textContent = pathwayScores[0].name;
+      document.getElementById('top-pathway-1-reason').textContent = report.top1Reason;
+      document.getElementById('top-pathway-2-name').textContent = pathwayScores[1].name;
+      document.getElementById('top-pathway-2-reason').textContent = report.top2Reason;
+
+      // 個人亮點與鼓勵小語
+      document.getElementById('report-strengths-analysis').textContent = report.strengthsAnalysis;
+      document.getElementById('report-encouragement').textContent = report.encouragement;
+
+      // 渲染 4 張推薦科系卡片（含所在就學區公私立代表學校）
+      const majorsGrid = document.getElementById('recommended-majors-grid');
+      const cardAccents = [
+        'border-teal-200 bg-teal-50/25',
+        'border-orange-200 bg-orange-50/25',
+        'border-indigo-200 bg-indigo-50/25',
+        'border-emerald-200 bg-emerald-50/25'
+      ];
+      majorsGrid.innerHTML = (report.recommendedMajors || []).slice(0, 4).map((m, i) => `
+        <div class="p-5 rounded-2xl border-2 ${cardAccents[i % cardAccents.length]} flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700">
+                推薦方向 ${i + 1}・${m.pathwayType}
+              </span>
+            </div>
+            <h4 class="text-base sm:text-lg font-extrabold text-slate-800 mb-3">${m.name}</h4>
+            <div class="space-y-2 text-xs sm:text-sm text-slate-600 mb-3.5">
+              <p><strong class="text-slate-800">主要學什麼：</strong>${m.whatYouLearn}</p>
+              <p><strong class="text-slate-800">未來出路：</strong>${m.futureCareer}</p>
+            </div>
+          </div>
+
+          <!-- 在地代表性公私立學校清單 -->
+          <div class="pt-3 border-t border-slate-200/80 bg-white/90 rounded-xl p-3 text-xs space-y-1.5">
+            <div class="font-bold text-teal-800 flex items-center gap-1">
+              <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+              <span>${reg.name}代表性設科學校參考：</span>
+            </div>
+            <p class="text-slate-700"><span class="inline-block px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 font-bold mr-1">公立</span>${m.publicSchools || '請參考當地公立高中職簡章'}</p>
+            <p class="text-slate-700"><span class="inline-block px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 font-bold mr-1">私立</span>${m.privateSchools || '請參考當地私立高中職簡章'}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // 渲染行動清單
+      const actionList = document.getElementById('action-steps-list');
+      actionList.innerHTML = (report.actionSteps || []).map((step, i) => `
+        <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+          <span class="w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+            ${i + 1}
+          </span>
+          <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">${step}</span>
+        </li>
+      `).join('');
+
+      // 組合純文字報告供「一鍵複製分析結果」使用
+      const majorsText = (report.recommendedMajors || []).slice(0, 4).map((m, idx) =>
+        `${idx + 1}. ${m.name}（${m.pathwayType}）\n   - ${reg.name}公立代表校：${m.publicSchools}\n   - ${reg.name}私立代表校：${m.privateSchools}`
+      ).join('\n');
+
+      lastGeneratedReportText = `【夢想領航員｜台灣國中生適性升學探索報告】
+學生：${profile.studentName}｜就學區：${reg.name}（${reg.area}）
+
+一、四大升學學制契合度（含區域校數校正）：
+1. ${pathwayScores[0].name}：${pathwayScores[0].score}%
+2. ${pathwayScores[1].name}：${pathwayScores[1].score}%
+3. ${pathwayScores[2].name}：${pathwayScores[2].score}%
+4. ${pathwayScores[3].name}：${pathwayScores[3].score}%
+
+二、首選推薦學制解析：
+${report.top1Reason}
+
+三、推薦科系方向與${reg.name}代表學校參考：
+${majorsText}
+
+四、鼓勵小語：
+${report.encouragement}`;
+
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 一鍵複製分析結果（相容 iframe 環境）
+    function copyReportToClipboard() {
+      if (!lastGeneratedReportText) return;
+      const textarea = document.createElement('textarea');
+      textarea.value = lastGeneratedReportText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製完整升學分析報告與代表學校名單，可直接貼上給家長或老師討論！');
+      } catch (err) {
+        showToast('複製失敗，請改用「列印 / 另存 PDF 輔導表」功能喔！', 'warn');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAll();
+      goToStep(1);
+    });
+  </script>
+</body>
+</html>

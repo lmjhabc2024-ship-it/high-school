@@ -209,13 +209,9 @@
               <div class="flex-grow">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
                   <h4 id="region-info-title" class="font-bold text-base text-teal-900">中投區（臺中市、南投縣）升學環境提示</h4>
-                  <span id="region-comp-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">純綜高部較少・建議普高或大型高中職雙軌校</span>
+                  <span id="region-comp-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800">普高與高職群科完整</span>
                 </div>
-                <p id="region-info-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-2"></p>
-                <div class="text-xs text-teal-800 bg-white/80 rounded-xl px-3 py-2 border border-teal-100">
-                  <span class="font-bold">在地代表性雙軌彈性校參考（同時設有普通科與職業類科）：</span>
-                  <span id="region-dual-schools"></span>
-                </div>
+                <p id="region-info-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
               </div>
             </div>
           </div>
@@ -322,7 +318,7 @@
 
           <div class="p-3.5 rounded-2xl bg-teal-50/70 border border-teal-100 text-xs text-teal-800 flex items-start gap-2">
             <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
-            <span>小提醒：國中階段「對未來還在摸索、希望保留彈性」是非常正常的！系統會根據你的學科與實作傾向，為你評估最適合的延後分流路徑（如普通高中高二選班群，或設有普高與職科的雙軌學校）。</span>
+            <span>小提醒：國中階段「對未來還在摸索、希望保留彈性」是非常正常的！但高中職入學後<strong>校內轉科或跨學制轉組門檻高、名額少</strong>，建議在國中階段先透過技藝教育課程或體驗營試探，並依學科或實作傾向選擇「普通高中（高二選班群）」或「高職相近群科」。</span>
           </div>
         </section>
 
@@ -473,21 +469,28 @@
         </div>
       </div>
 
-      <!-- 探索型學生專屬：「雙軌彈性校」輔導策略橫幅 (動態顯示) -->
-      <div id="dual-track-strategy-box" class="hidden bg-gradient-to-r from-indigo-50 via-teal-50 to-emerald-50 rounded-3xl p-5 sm:p-6 border-2 border-indigo-200/80 mb-6 print-card">
+      <!-- 探索型學生專屬：務實升學探索與分流策略橫幅 (動態顯示) -->
+      <div id="exploratory-strategy-box" class="hidden bg-gradient-to-r from-indigo-50 via-teal-50 to-emerald-50 rounded-3xl p-5 sm:p-6 border-2 border-indigo-200/80 mb-6 print-card">
         <div class="flex items-start gap-3.5">
           <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-            <i data-lucide="git-fork" class="w-5 h-5"></i>
+            <i data-lucide="compass" class="w-5 h-5"></i>
           </div>
-          <div>
+          <div class="flex-grow">
             <div class="flex flex-wrap items-center gap-2 mb-1">
-              <h3 class="text-base sm:text-lg font-extrabold text-indigo-950">給探索型同學的務實建議：「雙軌彈性校」選填策略</h3>
-              <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">校內轉科彈性高</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-indigo-950">給探索型同學的務實建議：入學前多試探、依傾向選對跑道</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-xs font-bold">校內轉科門檻高・重事前探索</span>
             </div>
-            <p id="dual-track-strategy-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-2.5"></p>
-            <div class="bg-white/90 rounded-xl p-3 border border-indigo-100 text-xs sm:text-sm text-indigo-900">
-              <span class="font-bold">📍 <span id="dual-track-region-label">本區</span>代表性雙軌彈性學校參考：</span>
-              <span id="dual-track-schools-list" class="font-medium"></span>
+            <p id="exploratory-strategy-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+            
+            <!-- 僅在分析結果「綜合型高中」排進前兩名時，才動態展開該區綜高與專門學程核對表 -->
+            <div id="comp-programs-detail-box" class="hidden mt-3 bg-white/90 rounded-xl p-3.5 border border-indigo-100 text-xs sm:text-sm text-indigo-950 space-y-2">
+              <div class="font-bold text-indigo-900">
+                📌 你的分析結果適合「綜合型高中」，請先核對「<span id="exploratory-region-label">本區</span>」各校開設的專門學程是否符合你的興趣：
+              </div>
+              <div id="exploratory-comp-schools-list" class="space-y-1.5 text-xs text-slate-700 pl-1"></div>
+              <p class="text-xs text-amber-800 bg-amber-50/80 rounded-lg px-2.5 py-1.5 border border-amber-200/60">
+                ※ 務實提醒：每一所綜高高二開設的「專門學程」都不同（例如想讀電機卻選到只開商管學程的綜高，高二就無法選讀），選填志願前請務必確認該校有開設你有興趣的專門學程！
+              </p>
             </div>
           </div>
         </div>
@@ -598,19 +601,16 @@
 
       <!-- 親師生適性輔導討論筆記欄 (列印特別實用) -->
       <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/90 print-card">
-        <h4 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
-          <i data-lucide="messages-square" class="w-4 h-4 text-teal-600"></i>
-          <span>親師生適性輔導討論筆記（列印後可手寫紀錄）</span>
-        </h4>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-500">
-          <div class="border border-dashed border-slate-300 rounded-2xl p-3.5 min-h-[84px]">
-            <span class="font-bold text-slate-700 block mb-1">我的想法與想參觀的學校：</span>
+        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2 mb-3">
+          <i data-lucide="message-square-heart" class="w-5 h-5 text-rose-500"></i>
+          <span>親師生生涯討論手寫筆記欄</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600">
+          <div class="border border-dashed border-slate-300 rounded-2xl p-3.5 min-h-[96px]">
+            <p class="font-bold text-slate-700 mb-1">1. 我最感興趣的 1～2 個科系/專門學程與想參觀的學校：</p>
           </div>
-          <div class="border border-dashed border-slate-300 rounded-2xl p-3.5 min-h-[84px]">
-            <span class="font-bold text-slate-700 block mb-1">家長的觀察與建議：</span>
-          </div>
-          <div class="border border-dashed border-slate-300 rounded-2xl p-3.5 min-h-[84px]">
-            <span class="font-bold text-slate-700 block mb-1">導師 / 輔導老師建議：</span>
+          <div class="border border-dashed border-slate-300 rounded-2xl p-3.5 min-h-[96px]">
+            <p class="font-bold text-slate-700 mb-1">2. 家長與老師給我的建議（通勤、興趣、成績準備方向）：</p>
           </div>
         </div>
       </div>
@@ -618,33 +618,33 @@
     </div>
   </main>
 
-  <!-- 頁尾 -->
-  <footer class="bg-white border-t border-slate-200/70 py-5 mt-10 no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>© 2026 夢想領航員｜台灣國中生適性升學探索系統</p>
-      <p>參考架構：教育部 108 課綱十二年國教適性揚才、各就學區招生生態與技職 15 群科</p>
-    </div>
+  <footer class="bg-white border-t border-slate-200/70 py-5 px-4 text-center text-xs text-slate-400 no-print">
+    夢想領航員｜台灣國中生未來升學方向探索與學制分析系統（結合各就學區真實學制與綜合型高中專門學程資料庫）
   </footer>
 
-  <!-- ==================== 核心資料庫、區域校正演算法與互動邏輯 ==================== -->
   <script>
-    // 1. 台灣七大免試入學就學區生態與在地代表校資料庫
+    // 1. 台灣七大免試入學就學區生態與在地代表校資料庫（含各區綜高名單與專門學程明細，僅在結果適合綜高時展開）
     const REGIONS_DATA = {
       zhongtou: {
         id: 'zhongtou',
         name: '中投區',
         area: '臺中市、南投縣',
-        compRarityFactor: 0.62, // 綜高極稀有，權重乘數大幅調降
-        compBadge: '純綜高部極少・建議普高或大型高中職雙軌校',
-        summary: '中投區公立普通高中與優質技術型高中（如臺中高工、臺中家商、草屯商工等）群科極為完整，且特色招生專業群科名額豐富；但「綜合型高中」近年多已轉型，僅剩極少數學校（如大明高中、青年高中等部分學程）設有綜高部，選填時建議優先考慮普高或設有多元類科的高中職。',
-        dualTrackSchools: '臺中市立大甲高中、新社高中、東勢高工（附設綜合/多元學程）、明道中學、僑泰高中、嶺東高中、南投縣立旭光高中',
+        compRarityFactor: 0.62,
+        compBadge: '公立普高與優質高職群科極完整',
+        summary: '中投區升學以「普通型高中」與「技術型高中（高職）」為兩大主力，涵蓋工業、商業、設計、農工、家事與餐旅等完整群科，並有臺中科大、勤益科大、弘光、中臺等五專名校供選擇。',
+        compPrograms: [
+          { school: '臺中市立大甲高中', programs: '設計群（廣告設計、室內設計學程）、土木建築群（建築技術學程）、商業群（資訊技術學程）' },
+          { school: '國立暨大附中', programs: '商業與管理群（商業經營學程、國際貿易學程、資訊應用學程）' },
+          { school: '國立竹山高中', programs: '商業與管理群（商業經營、資訊應用學程）、設計群（多媒體設計學程）、餐旅群（觀光餐飲學程）' },
+          { school: '臺中市青年高中（私立）', programs: '商業、設計或醫護相關專門學程（依當年度簡章為準）' }
+        ],
         schoolsByCategory: {
           elec_it: { public: '臺中高工、沙鹿高工、草屯商工、國立勤益科大(五專部)', private: '明道中學、僑泰高中、嶺東高中、致用高中' },
-          design: { public: '臺中高工(圖文傳播)、大甲高中(美工/廣告)、南投高中(美工)', private: '明道中學、大明高中、嶺東高中、青年高中' },
+          design: { public: '臺中高工(圖文傳播)、大甲高中(綜高設計學程/美工)、南投高中(美工)', private: '明道中學、大明高中(美工/廣告/多媒體)、嶺東高中、青年高中' },
           nursing: { public: '國立臺中科技大學（五專護理科/美容科）', private: '中臺科技大學(五專部)、弘光科技大學(五專部)' },
           academic_stem: { public: '臺中一中、臺中女中、文華高中、臺中二中、興大附中、惠文高中、中興高中', private: '衛道中學、曉明女中、明道中學、立人高中' },
-          business: { public: '臺中家商、豐原高商、草屯商工、國立臺中科大(五專商管類)', private: '僑泰高中、嶺東高中、新民高中、明德高中' },
-          hospitality: { public: '霧峰農工(餐飲/食品)、興大附農(餐飲/食品)、水里商工', private: '明德高中、僑泰高中、青年高中、同德高中' },
+          business: { public: '臺中家商、豐原高商、草屯商工、暨大附中(綜高商管學程)、國立臺中科大(五專)', private: '僑泰高中、嶺東高中、新民高中、明德高中' },
+          hospitality: { public: '霧峰農工(餐飲/食品)、興大附農(餐飲/食品)、水里商工、竹山高中(綜高觀光餐飲)', private: '明德高中、僑泰高中、青年高中、同德高中' },
           language: { public: '臺中家商(應用英語)、豐原高商(應用英語)、國立臺中科大(五專應英/應日)', private: '新民高中、明道中學、僑泰高中、常春藤高中' },
           academic_hum: { public: '臺中一中、臺中女中、文華高中、臺中二中、忠明高中、西苑高中、南投高中', private: '衛道中學、曉明女中、明道中學、弘文高中' },
           mech: { public: '臺中高工、霧峰農工、東勢高工、沙鹿高工、埔里高工', private: '慈明高中、致用高中、光華高工' },
@@ -655,10 +655,14 @@
         id: 'jibei',
         name: '基北區',
         area: '臺北市、新北市、基隆市',
-        compRarityFactor: 0.68,
-        compBadge: '公私立普高與技術型高中選擇極多・綜高佔比低',
-        summary: '基北區擁有全國最密集的公立普通高中、頂尖技術型高中（大安高工、松山工農、士林高商、新北高工等）及五專名校（北商大、臺北護大等）。由於單科型高職與普高資源極為豐富，純綜合型高中比例不高，建議直接依據學術或技職傾向鎖定目標。',
-        dualTrackSchools: '新北市立樟樹國際實創高中、泰山高中、瑞芳高工、基隆市立中山高中、臺北市立中正高中(多元選修)、莊敬高職、復興商工',
+        compRarityFactor: 0.65,
+        compBadge: '單科普高、頂尖高職與五專名校林立',
+        summary: '基北區擁有全國最密集的公立普通高中、單科型技術型高中（大安高工、士林高商、松山家商、新北高工等）及北護大、北商大等五專名校，三大主流學制資源極為豐富。',
+        compPrograms: [
+          { school: '臺北市立大安高工（綜高部）', programs: '機械技術學程、電機控制技術學程、資訊電子技術學程、建築技術學程' },
+          { school: '新北市立金山高中 / 雙溪高中 / 石碇高中', programs: '商業服務學程、資訊應用學程、觀光餐飲學程（各校依年度微調）' },
+          { school: '基隆市立中山高中 / 暖暖高中', programs: '資訊應用學程、商業經營學程、應用外語學程（部分年度調整）' }
+        ],
         schoolsByCategory: {
           elec_it: { public: '大安高工、新北高工、南港高工、松山工農、基隆商工', private: '開南中學、景文高中、南強工商' },
           design: { public: '大安高工(圖文)、松山家商(廣設/室設)、樟樹實創高中(多媒體)', private: '復興商工、泰北高中、能仁家商、莊敬高職' },
@@ -676,16 +680,20 @@
         id: 'taolian',
         name: '桃連區',
         area: '桃園市、連江縣',
-        compRarityFactor: 0.72,
-        compBadge: '市立高中與大型雙軌私校林立・技職實作資源強',
-        summary: '桃連區近年增設多所市立普通高中，同時擁有北科附工、中壢高商、中壢家商等頂尖公立技職，以及規模龐大的私立雙軌高中職（同時設有普高與職業類科），對還在探索方向的學生非常友善。',
-        dualTrackSchools: '桃園市立壽山高中(普高+職科)、觀音高中、新興高中、治平高中、啟英高中、永平工商',
+        compRarityFactor: 0.70,
+        compBadge: '市立普高與工商技職名校並重',
+        summary: '桃連區近年增設多所市立普通高中，同時擁有北科附工、中壢高商、中壢家商等頂尖公立技術型高中，以及新生醫專、長庚科大五專部等優質護理健康科系。',
+        compPrograms: [
+          { school: '桃園市立龍潭高中（綜高部）', programs: '資訊應用學程、商業經營學程、電子商務學程' },
+          { school: '桃園市立楊梅高中（綜高部）', programs: '資訊應用學程、商業服務學程' },
+          { school: '國立馬祖高中（連江縣）', programs: '商業經營學程、資訊應用學程、觀光事業學程、漁業養殖相關學程' }
+        ],
         schoolsByCategory: {
           elec_it: { public: '北科附工、中壢高商(資處)、楊梅高中(資訊/電子)', private: '新興高中、啟英高中、治平高中、健行科大(五專部)' },
           design: { public: '壽山高中(廣告設計)、中壢家商(流行服飾)', private: '振聲高中、啟英高中、育達高中、新興高中' },
           nursing: { public: '新生醫護管理專科學校（五專護理科/視光/口腔衛生）', private: '長庚科技大學（五專護理科）' },
           academic_stem: { public: '武陵高中、中壢高中、桃園高中、內壢高中、陽明高中、平鎮高中', private: '復旦高中、振聲高中、新興高中' },
-          business: { public: '中壢高商、中壢家商、壽山高中(國貿)、北科附工', private: '育達高中、新興高中、治平高中' },
+          business: { public: '中壢高商、中壢家商、壽山高中(國貿)、龍潭高中(綜高商管)', private: '育達高中、新興高中、治平高中' },
           hospitality: { public: '中壢家商(家政/烘焙相關)、觀音高中(化工/實作)', private: '永平工商、啟英高中、育達高中、方曙商工' },
           language: { public: '壽山高中(應用英語)、中壢家商(應用英語)', private: '育達高中、新興高中、治平高中、振聲高中' },
           academic_hum: { public: '武陵高中、中壢高中、桃園高中、內壢高中、南崁高中、大園國際高中', private: '復旦高中、振聲高中、治平高中' },
@@ -697,13 +705,17 @@
         id: 'zhumiao',
         name: '竹苗區',
         area: '新竹市、新竹縣、苗栗縣',
-        compRarityFactor: 0.75,
-        compBadge: '科技產業聚落強・電機資訊與數理學風鼎盛',
-        summary: '竹苗區緊鄰新竹科學園區，家長與學生對數理、資訊電機與工程領域關注度高。區內新竹高工、新竹高商、苗栗農工等公立技職口碑極佳，亦有多所兼具普通科與職業類科的學校可供選擇。',
-        dualTrackSchools: '新竹市立成德高中、香山高中(普高+資料處理/美工)、苗栗縣立苑裡高中、竹南高中(普高+化工)、光復高中、義民高中',
+        compRarityFactor: 0.74,
+        compBadge: '數理科技與工商農技職底蘊深厚',
+        summary: '竹苗區緊鄰新竹科學園區，普通高中數理與資訊風氣興盛，同時擁有新竹高工、新竹高商、苗栗農工等優質公立高職與仁德醫專、聯大五專部。',
+        compPrograms: [
+          { school: '新竹市立香山高中', programs: '美術工藝學程、資料處理學程' },
+          { school: '苗栗縣立苑裡高中 / 國立卓蘭高中', programs: '商業經營學程、資訊應用學程、應用外語學程、觀光餐飲相關學程' },
+          { school: '國立關西高中（綜高部）', programs: '園藝技術學程、畜產保健學程、家政學程、資訊應用學程' }
+        ],
         schoolsByCategory: {
           elec_it: { public: '新竹高工、竹北高中(資訊)、苗栗農工、聯合大學(五專部)', private: '義民高中、光復高中、忠信學校' },
-          design: { public: '香山高中(美術工藝)、苗栗高商(多媒體設計)', private: '光復高中、義民高中、世界高中' },
+          design: { public: '香山高中(綜高美術工藝學程)、苗栗高商(多媒體設計)', private: '光復高中、義民高中、世界高中' },
           nursing: { public: '仁德醫護管理專科學校（五專護理科/復健/調理保健）', private: '元培醫事科技大學(五專部)' },
           academic_stem: { public: '竹科實中、新竹高中、新竹女中、竹北高中、建功高中、竹南高中', private: '曙光女中、義民高中、忠信學校、建臺高中' },
           business: { public: '新竹高商、竹北高中(商業經營)、苗栗高商', private: '光復高中、義民高中、磐石高中' },
@@ -718,17 +730,22 @@
         id: 'yunjiatainan',
         name: '彰雲嘉南區',
         area: '彰化縣、雲林縣、嘉義縣市、臺南市',
-        compRarityFactor: 0.74,
-        compBadge: '傳統技職名校群聚・五專與普高選擇多元',
-        summary: '彰雲嘉南區擁有深厚的工業、商業與農業技術底蘊（如彰師附工、臺南高工、臺南高商、嘉義高工、虎尾農工等），且有多所優質醫護與工商業五專，同時保留部分綜合型高中，升學與就業銜接非常紮實。',
-        dualTrackSchools: '彰化縣立和美高中、溪湖高中、雲林縣立斗六高中(多元選修)、嘉義縣立永慶高中、臺南市南光高中、長榮高中、慈幼工商',
+        compRarityFactor: 0.76,
+        compBadge: '傳統普高與工商農醫護技職名校群聚',
+        summary: '彰雲嘉南區擁有深厚的工業、商業與農業技術底蘊（如彰師附工、臺南高工、嘉義高工、彰化高商、臺南高商等），以及臺南護專、敏惠、崇仁等豐富五專醫護資源。',
+        compPrograms: [
+          { school: '國立彰師附工（綜高部）', programs: '資訊學程、電機學程、電子學程、機械學程、汽車學程' },
+          { school: '國立臺南大學附中（綜高部）', programs: '電腦製圖學程、營建技術學程、資訊應用學程、食品加工學程、餐飲技術學程、園藝與休閒學程' },
+          { school: '彰化縣立和美高中 / 溪湖高中', programs: '商業經營學程、資訊應用學程、應用英語學程' },
+          { school: '國立新營高中 / 後壁高中 / 北門農工', programs: '商業服務、資訊應用、多媒體設計、電機電子及農業技術相關專門學程' }
+        ],
         schoolsByCategory: {
-          elec_it: { public: '彰師附工、臺南高工、嘉義高工、虎尾農工、新營高工', private: '南台科大(五專部)、崑山科大(五專部)、長榮高中' },
-          design: { public: '臺南高商(廣告設計)、嘉義高商(廣告設計)、員林家商', private: '長榮高中、亞洲餐旅、協志工商' },
+          elec_it: { public: '彰師附工(高職部/綜高電資學程)、臺南高工、嘉義高工、虎尾農工', private: '南台科大(五專部)、崑山科大(五專部)、長榮高中' },
+          design: { public: '臺南高商(廣告設計)、嘉義高商(廣告設計)、員林家商、後壁高中(綜高設計)', private: '長榮高中、亞洲餐旅、協志工商' },
           nursing: { public: '國立臺南護理專科學校（五專護理科/老人服務/化妝品應用）', private: '中華醫事科技大學(五專部)、敏惠醫護管理專科學校、崇仁醫護管理專科學校' },
           academic_stem: { public: '彰化高中、彰化女中、臺南一中、臺南女中、嘉義高中、嘉義女中、斗六高中', private: '精誠高中、興國高中、港明高中、瀛海高中' },
           business: { public: '彰化高商、臺南高商、嘉義高商、員林家商、斗六家商', private: '長榮女中、光華高中、協同高中' },
-          hospitality: { public: '員林農工(食品)、西螺農工(食品)、嘉義家職(餐飲)、玉井工商', private: '亞洲餐旅學校、慈幼工商、達德商工、萬能工商' },
+          hospitality: { public: '南大附中(綜高餐飲/食品)、員林農工(食品)、嘉義家職(餐飲)', private: '亞洲餐旅學校、慈幼工商、達德商工、萬能工商' },
           language: { public: '彰化高商(應英)、臺南高商(應英)、嘉義高商(應外)', private: '文藻(跨區五專熱門)、長榮高中、精誠高中' },
           academic_hum: { public: '彰化女中、彰化高中、臺南女中、臺南一中、家齊高中、嘉義女中、虎尾高中', private: '精誠高中、港明高中、興國高中、聖功女中' },
           mech: { public: '彰師附工、臺南高工、嘉義高工、永靖高工、北港農工、民雄農工', private: '慈幼工商、達德商工、大成商工' },
@@ -739,17 +756,21 @@
         id: 'kaoping',
         name: '高屏區',
         area: '高雄市、屏東縣',
-        compRarityFactor: 0.70,
-        compBadge: '高雄高工/雄商等公立名校強・五專外語與醫護資源豐富',
-        summary: '高屏區具備完整的重工業、數位軟體、海事水產與觀光餐旅產業鏈，高雄高工、高雄高商、三民家商、屏東高工等公立高職極具競爭力，更擁有文藻外語大學、輔英科大等全國知名的五專名校。',
-        dualTrackSchools: '高雄市立鼓山高中、楠梓高中、林園高中、屏東縣立大同高中、東港高中、中山工商、樹德家商、立志高中',
+        compRarityFactor: 0.72,
+        compBadge: '工業、海事、餐旅與外語五專全方面發展',
+        summary: '高屏區具備完整的工業、數位軟體、海事水產與觀光餐旅產業鏈，高雄高工、高雄高商、三民家商、海青工商等公立高職極具競爭力，並有文藻外語大學、輔英科大等特色五專。',
+        compPrograms: [
+          { school: '高雄市立中正高工（綜高部）', programs: '電機技術學程、電子技術學程、資訊技術學程、機械技術學程、化工技術學程、建築技術學程' },
+          { school: '國立屏東高中（綜高部）', programs: '商業服務學程、餐飲服務學程、休閒管理學程、應用外語學程' },
+          { school: '高雄市立鼓山高中 / 林園高中 / 國立潮州高中', programs: '資訊應用學程、商業經營學程、觀光餐飲或美術相關專門學程' }
+        ],
         schoolsByCategory: {
-          elec_it: { public: '高雄高工、中正高工、屏東高工、海青工商(資訊)、岡山農工', private: '立志高中、中山工商、正修科大(五專部)' },
+          elec_it: { public: '高雄高工、中正高工(高職部/綜高電資)、屏東高工、海青工商(資訊)', private: '立志高中、中山工商、正修科大(五專部)' },
           design: { public: '海青工商(廣告設計/美工/室設)、中華藝校、屏東高工(室設)', private: '樹德家商、三信家商、中山工商' },
           nursing: { public: '輔英科技大學（五專護理科/助產/保健營養）', private: '育英醫護管理專科學校、樹人醫護管理專科學校、美和科技大學(五專部)' },
           academic_stem: { public: '高雄中學、高雄女中、師大附中、鳳山高中、瑞祥高中、屏東高中、屏東女中', private: '道明中學、復華高中、正義高中' },
-          business: { public: '高雄高商、三民家商、鳳山商工、屏東高工(商業類)', private: '樹德家商、三信家商、中山工商' },
-          hospitality: { public: '三民家商(餐飲/觀光)、高雄餐旅大學附中、佳冬高農(食品)、恆春工商', private: '樹德家商、中山工商、高苑工商' },
+          business: { public: '高雄高商、三民家商、鳳山商工、屏東高中(綜高商業服務學程)', private: '樹德家商、三信家商、中山工商' },
+          hospitality: { public: '三民家商(餐飲/觀光)、高雄餐旅大學附中、屏東高中(綜高餐飲/休閒學程)', private: '樹德家商、中山工商、高苑工商' },
           language: { public: '高雄高商(應用英語)、三民家商(應用英語)、文藻外語大學(五專部)', private: '復華高中、道明中學、中山工商' },
           academic_hum: { public: '高雄女中、高雄中學、鳳山高中、新莊高中、前鎮高中、屏東女中、潮州高中', private: '道明中學、明誠高中、復華高中' },
           mech: { public: '高雄高工(機械/汽車/冷凍空調)、中正高工、岡山農工、屏東高工', private: '中山工商、立志高中、大榮高中' },
@@ -760,20 +781,24 @@
         id: 'eastisland',
         name: '宜花東及離島區',
         area: '宜蘭縣、花蓮縣、臺東縣、澎湖/金門縣',
-        compRarityFactor: 0.85, // 宜花東部分國立高中職仍保留綜合高中學程，校正係數較高
-        compBadge: '部分國立學校仍設有綜合高中學程・在地技職與五專特色鮮明',
-        summary: '宜花東及離島區因地域特性，多所國立高中職（如蘭陽女中、羅東高商、花蓮高商、臺東高商或部分完全中學）仍保有多元學程或綜合高中彈性機制，在觀光餐旅、農業生態、電機實作與護理五專上具備極佳的在地發展優勢。',
-        dualTrackSchools: '宜蘭縣立南澳高中、花蓮縣立體育高中、國立玉里高中(普高+職科)、國立關山工商、國立金門農工、國立澎湖海事',
+        compRarityFactor: 0.85,
+        compBadge: '國立高中職群科多元・貼近在地特色產業',
+        summary: '宜花東及離島區擁有優質國立普通高中，以及羅東高工、羅東高商、花蓮高工、花蓮高商、臺東高商、公東高工與臺東專科學校等貼近在地產業的技職名校。',
+        compPrograms: [
+          { school: '國立羅東高商（綜高部）', programs: '商業經營學程、資訊應用學程、多媒體設計學程、餐飲管理學程、應用英語學程' },
+          { school: '國立花蓮高商 / 國立玉里高中', programs: '商業經營學程、資訊應用學程、廣告設計/多媒體學程、觀光餐飲學程' },
+          { school: '國立臺東高商 / 國立關山工商 / 國立馬公高中', programs: '商業服務、資訊應用、觀光事業（臺東高商）；機械、電機、建築技術（關山工商）' }
+        ],
         schoolsByCategory: {
           elec_it: { public: '羅東高工、宜蘭高商(資處)、花蓮高工、臺東專科學校(高職部/五專部)', private: '四維高中、公東高工' },
-          design: { public: '宜蘭高商(多媒體設計)、花蓮高商(廣告設計)、臺東高商(廣告設計)', private: '公東高工(室內空間設計/木工家具設計)' },
+          design: { public: '羅東高商(綜高多媒體設計)、宜蘭高商(多媒體)、花蓮高商(廣告設計)', private: '公東高工(室內空間設計/木工家具設計)' },
           nursing: { public: '國立臺東專科學校(五專部)、耕莘專校(宜蘭分部護理科)', private: '慈濟科技大學（五專護理科）' },
           academic_stem: { public: '宜蘭高中、蘭陽女中、羅東高中、花蓮高中、花蓮女中、臺東高中、臺東女中', private: '慧燈中學、中道中學、海星高中' },
           business: { public: '宜蘭高商、羅東高商、花蓮高商、臺東高商、澎湖海事', private: '四維高中、海星高中' },
           hospitality: { public: '羅東高商(餐飲)、蘇澳海事(觀光/烘焙)、花蓮高農(餐飲/食品)、臺東高商(觀光)', private: '四維高中、海星高中' },
           language: { public: '蘭陽女中(語文資優/雙語)、羅東高商(應英)、花蓮高商(應外)', private: '慧燈中學、海星高中' },
           academic_hum: { public: '蘭陽女中、宜蘭高中、羅東高中、花蓮女中、花蓮高中、臺東女中、臺東高中', private: '慧燈中學、海星高中、四維高中' },
-          mech: { public: '羅東高工(機械/汽車)、花蓮高工(機械/汽車)、關山工商、金門農工', private: '公東高工' },
+          mech: { public: '羅東高工(機械/汽車)、花蓮高工(機械/汽車)、關山工商(綜高機械/電機)、金門農工', private: '公東高工' },
           academic_bio: { public: '宜蘭高中、蘭陽女中、羅東高中、花蓮高中、花蓮女中、臺東高中', private: '慧燈中學、海星高中' }
         }
       }
@@ -954,12 +979,22 @@
             <div class="font-extrabold text-base text-slate-800 flex items-center gap-1.5">
               <span>${reg.name}</span>
             </div>
-            <div class="text-xs text-slate-500 mt-0.5">${reg.area}</div>
+            <p class="text-xs text-slate-500 mt-0.5">${reg.area}</p>
           </div>
-          <div class="region-check w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition">
+          <div class="w-5 h-5 rounded-full border-2 border-slate-300 region-check flex items-center justify-center shrink-0 mt-0.5 transition">
             <i data-lucide="check" class="w-3.5 h-3.5 text-white hidden"></i>
           </div>
         </button>
+      `).join('');
+    }
+
+    function renderCompProgramsHTML(programsList) {
+      if (!programsList || !programsList.length) return '';
+      return programsList.map(item => `
+        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 py-1 border-b border-slate-100 last:border-b-0">
+          <span class="font-bold text-teal-800 shrink-0">• ${item.school}：</span>
+          <span class="text-slate-700">${item.programs}</span>
+        </div>
       `).join('');
     }
 
@@ -987,14 +1022,13 @@
         }
       });
 
-      // 更新即時提示橫幅內容
-      document.getElementById('region-info-title').textContent = `${reg.name}（${reg.area}）升學環境與學制提示`;
+      // 更新即時提示橫幅內容（聚焦三大主流學制，不刻意提綜高）
+      document.getElementById('region-info-title').textContent = `${reg.name}（${reg.area}）升學環境提示`;
       document.getElementById('region-comp-badge').textContent = reg.compBadge;
       document.getElementById('region-info-desc').textContent = reg.summary;
-      document.getElementById('region-dual-schools').textContent = reg.dualTrackSchools;
 
       if (showNotification) {
-        showToast(`已切換就學區為「${reg.name}」，分析報告將自動匹配該區代表校！`);
+        showToast(`已切換就學區為「${reg.name}」！`);
       }
     }
 
@@ -1191,7 +1225,7 @@
 
       document.querySelector('input[name="learningStyle"][value="balanced"]').checked = true;
       document.getElementById('interests-abilities-custom').value = '喜歡電腦組裝與生活科技實作，曾參加學校資訊社';
-      document.getElementById('dreams-custom').value = '我對電腦資訊很有興趣，但也怕太早選高職會不會限制未來？聽說中投區綜合型高中很少，想知道有哪些彈性選擇！';
+      document.getElementById('dreams-custom').value = '我對電腦資訊很有興趣，但也怕太早選高職會不會限制未來？聽說中投區只有大甲高中、暨大附中、竹山高中等少數學校有綜合高中，想知道怎麼選比較適合！';
       document.getElementById('student-name').value = '九年五班 林子軒（範例）';
 
       document.getElementById('result-section').classList.add('hidden');
@@ -1302,19 +1336,27 @@
         {
           key: 'comprehensive',
           name: '綜合型高中（綜高）',
-          subtitle: '高一不分流試探・高二再分流學術或專門學程',
+          subtitle: '高一不分流試探・高二再分流學術或專門學程（非主流學制・僅少數學校設有）',
           score: normalize(raw.comprehensive, true),
           color: 'from-purple-500 to-pink-500',
           badgeBg: 'bg-purple-100 text-purple-700',
-          note: `※ 區域現況提醒：目前${region.name}純綜合型高中校數極少，選填志願前請務必確認該校是否仍招收綜高部；建議可同步考慮本區「同時設有普通科與職業類科」的雙軌彈性學校。`
+          note: ''
         }
       ];
 
       results.sort((a, b) => b.score - a.score);
+
+      // 只有當「綜合型高中」確實排進前兩名時，才在長條圖下方附加區域綜高專門學程提醒
+      const compItem = results.find(r => r.key === 'comprehensive');
+      const compRank = results.findIndex(r => r.key === 'comprehensive');
+      if (compItem && compRank <= 1) {
+        compItem.note = `※ 你的分析結果適合綜合型高中！提醒你：${region.name}僅少數學校設有綜高，且各校高二開設的「專門學程」都不同，選填前請務必對照下方名單，確認該校有開你想讀的專門學程。`;
+      }
+
       return results;
     }
 
-    // 判斷是否屬於「探索型 / 未定性」學生（觸發雙軌彈性校策略建議）
+    // 判斷是否屬於「探索型 / 未定性」學生（觸發務實探索與分流策略建議）
     function isExploratoryStudent(pathwayScores) {
       const hasExploreTag = selectedState.interests.has('int_explore') ||
         selectedState.personality.has('per_unsure') ||
@@ -1394,7 +1436,7 @@
         vocational: `你具備「${abilityStr}」的特質，且對「${interestStr}」有高度熱情。在${reg.name}擁有非常完整的技術型高中群科資源，高職強調動手實作與專業證照訓練，能把興趣轉化為帶得走的實力，未來也能透過統測升學國立科技大學！`,
         academic: `你在「${subjectStr}」展現了良好的學習潛力，並擁有「${abilityStr}」的優勢。目前普通型高中在高一皆採不分班群教學，高二才依據性向分組，對於希望保留大學多元科系選擇彈性的你而言，是最穩健且資源最豐富的延後分流管道。`,
         fiveYear: `結合你「${abilityStr}」與「${interestStr}」的傾向，五專提供五年一貫的專業養成教育，免去高三升學大考的重複壓力，能在完整實習與專業訓練中穩健取得副學士學位與專業證照。`,
-        comprehensive: `你具備跨領域探索特質，綜合型高中讓你在高一先修習基礎學科並試探職業學程，高二再決定走學術或專門路線。不過提醒你，目前${reg.name}純綜高部校數較少，建議可同步評估本區同時設有普通科與職業類科的學校。`
+        comprehensive: `你具備跨領域探索特質，綜合型高中讓你在高一先修習基礎學科並試探職業學程，高二再決定走學術或專門路線。不過提醒你，${reg.name}的綜高學校有限，且每校開設的專門學程不同，選填前務必核對下方的各校專門學程清單。`
       };
 
       const strengthsText = `從你的探索結果來看，你是一位擁有「${abilityStr}」亮點的學生！\n\n當你把對「${interestStr}」的熱情，結合你在「${subjectStr}」的學習基礎時，會展現出很棒的發展潛力。${profile.dreamsCustom ? `特別是你提到「${profile.dreamsCustom}」，這份對未來的思考與自我覺察，已經讓你比許多同齡同學更清楚方向了！` : '只要選對能發揮實作或思考舞台的學習環境，你一定能建立滿滿的成就感。'}`;
@@ -1428,13 +1470,19 @@
       const fallbackBase = generateLocalFallbackReport(profile, pathwayScores);
 
       const systemPrompt = `你是一位親切、專業且深諳台灣十二年國教升學制度與各就學區真實招生生態的國中生涯輔導老師。
-請特別注意台灣現況：近年多數「綜合型高中」已轉型回普通高中或技術型高中，各就學區純綜高部所剩極少，因此對「還在摸索/希望保留彈性」的學生，應務實引導至「普通型高中（高二選班群）」或「同時設有普通科與職業類科的雙軌彈性學校」，切勿盲目推崇綜合型高中。
+請特別注意台灣教育現場的三個重要事實：
+1. 近年多數綜合型高中已轉型，各就學區僅剩少數學校設有綜合型高中學程。
+2. 要將綜合型高中納入考量，必須同時核對「該就學區有哪些綜高」以及「各校高二實際開設哪些專門學程」（例如中投區的大甲高中開設計/建築/資訊學程，暨大附中開商管/國貿/資訊學程，竹山高中開商管/多媒體/觀光餐飲學程；若學生想讀電機機械卻選到只開商管學程的綜高，高二就無法選讀）。
+3. 台灣高中職入學後「校內轉科或跨學制轉組」門檻高、名額少（需看缺額與成績），並不容易！因此對「還在摸索/希望保留彈性」的學生，應務實建議依學科或實作傾向選擇普通高中（高二選班群）、高職相近群科，或在確認專門學程符合興趣後再選填綜高。
 請使用繁體中文（台灣教育現場用語），語氣溫暖鼓勵、具體實用。`;
+
+      const compProgramsSummary = reg.compPrograms.map(p => `${p.school}（${p.programs}）`).join('；');
 
       const userPrompt = `請為以下台灣國中生撰寫個人化升學分析報告：
 - 學生稱呼：${profile.studentName}
 - 所在就學區：${reg.name}（${reg.area}）
 - 該區升學環境特色：${reg.summary}
+- 該區綜合型高中名單與開設之專門學程明細：${compProgramsSummary}
 - 興趣偏好：${profile.interests.join('、') || '無勾選'}
 - 個人能力：${profile.abilities.join('、') || '無勾選'}
 - 補充經驗：${profile.intAbiCustom || '無'}
@@ -1447,8 +1495,7 @@
   3. ${pathwayScores[2].name} (${pathwayScores[2].score}%)
   4. ${pathwayScores[3].name} (${pathwayScores[3].score}%)
 
-請嚴格依照 JSON Schema 回傳，recommendedMajors 需包含 4 個最適合的科系/職群，並精準列出該生所在「${reg.name}」的公立與私立代表性學校名稱。`;
-
+請嚴格依照 JSON Schema 回傳，recommendedMajors 需包含 4 個最適合的科系/職群，並精準列出該生所在「${reg.name}」的公立與私立代表性學校名稱（若該區綜高有開設對應專門學程，亦可一併註明）。`;
       const payload = {
         contents: [{ parts: [{ text: userPrompt }] }],
         systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -1469,8 +1516,8 @@
                     pathwayType: { type: "STRING" },
                     whatYouLearn: { type: "STRING" },
                     futureCareer: { type: "STRING" },
-                    publicSchools: { type: "STRING", description: `${reg.name}代表性公立學校` },
-                    privateSchools: { type: "STRING", description: `${reg.name}代表性私立學校` }
+                    publicSchools: { type: "STRING" },
+                    privateSchools: { type: "STRING" }
                   },
                   required: ["name", "pathwayType", "whatYouLearn", "futureCareer", "publicSchools", "privateSchools"]
                 }
@@ -1561,25 +1608,25 @@
       document.getElementById('analysis-mode-badge').textContent = report.isAI
         ? 'Gemini AI 在地化升學深度解析'
         : '在地化適性升學智慧分析完成';
+      // 判斷是否顯示「探索型學生務實升學策略」橫幅（僅在分析結果綜高排前兩名時，才展開綜高與專門學程核對表）
+      const expBox = document.getElementById('exploratory-strategy-box');
+      const compDetailBox = document.getElementById('comp-programs-detail-box');
+      const isCompTop2 = pathwayScores.findIndex(p => p.key === 'comprehensive') <= 1;
 
-      // 摘要標籤
-      const intAbi = [...profile.interests, ...profile.abilities];
-      if (profile.intAbiCustom) intAbi.push(profile.intAbiCustom);
-      document.getElementById('summary-interests-abilities').textContent = intAbi.length ? intAbi.join('、') : '多元探索中';
+      if (isExploratoryStudent(pathwayScores) || isCompTop2) {
+        expBox.classList.remove('hidden');
+        document.getElementById('exploratory-strategy-text').textContent =
+          `因為你目前對未來仍保有探索空間，提醒你：台灣高中職入學後「校內轉科或跨學制轉組」門檻高、名額少並不容易。給你的務實建議是：(1) 若不排斥讀書與理解原理，可優先選擇「普通型高中」（高一不分班群，高二再依興趣選自然或社會班群）；(2) 若喜歡動手實作，可先透過國中技藝課程或高職體驗營確認志趣，再選填「技術型高中（高職）相近群科」。`;
 
-      const subPer = [...profile.subjects, ...profile.personality, profile.learningStyle, ...profile.dreams];
-      document.getElementById('summary-subjects-personality').textContent = subPer.length ? subPer.join('、') : '跨領域潛力';
-
-      // 判斷是否顯示「雙軌彈性校」輔導策略橫幅
-      const dualBox = document.getElementById('dual-track-strategy-box');
-      if (isExploratoryStudent(pathwayScores)) {
-        dualBox.classList.remove('hidden');
-        document.getElementById('dual-track-region-label').textContent = reg.name;
-        document.getElementById('dual-track-schools-list').textContent = reg.dualTrackSchools;
-        document.getElementById('dual-track-strategy-text').textContent =
-          `因為你目前對未來仍保有探索空間，且${reg.name}純「綜合型高中」校數有限，建議在選填志願時，除了考慮普通型高中（高二再選班群）之外，也可以優先關注區內「同時設有普通科與職業類科」的學校！萬一高一就讀後發現志趣轉換，校內轉科／轉學制的適應門檻遠低於跨校轉學。`;
+        if (isCompTop2) {
+          compDetailBox.classList.remove('hidden');
+          document.getElementById('exploratory-region-label').textContent = reg.name;
+          document.getElementById('exploratory-comp-schools-list').innerHTML = renderCompProgramsHTML(reg.compPrograms);
+        } else {
+          compDetailBox.classList.add('hidden');
+        }
       } else {
-        dualBox.classList.add('hidden');
+        expBox.classList.add('hidden');
       }
 
       // 渲染四大升學學制契合度長條圖（含綜高區域現況提醒）
